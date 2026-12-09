@@ -13,13 +13,19 @@ export const company = {
     "Full-service home construction, remodeling and renovation for homeowners in Indianapolis, Carmel, Fishers and Noblesville, Indiana.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
-  // Contact — PENDING: provide real values
-  phone: null as string | null, // display format, e.g. "(317) 555-0100"
-  phoneE164: null as string | null, // e.g. "+13175550100"
-  email: null as string | null,
+  // Contact — provided by Empire State Inc. on 2026-12-09
+  phone: "(559) 488-9180" as string | null,
+  phoneE164: "+15594889180" as string | null,
+  email: "Admin@Empirestateinc.com" as string | null,
 
-  // Only set if the company has a real, staffed office address. Leave null for a service-area business.
-  address: null as null | {
+  // Business address — provided by Empire State Inc. on 2026-12-09.
+  // Set to null to hide it (e.g. if customers are not received at this address).
+  address: {
+    street: "3615 Orchard Dr, Apt 1",
+    city: "Hammond",
+    state: "IN",
+    zip: "46323",
+  } as null | {
     street: string;
     city: string;
     state: string;
@@ -48,7 +54,11 @@ export const company = {
   stateCode: "IN",
 } as const;
 
-/** True while real company details are still missing — drives the visible demo notice. */
-export const isDemoMode = company.phone === null || company.email === null;
+/**
+ * True while the site still shows sample project illustrations or lacks verified credentials.
+ * Set USES_SAMPLE_PROJECTS to false once real, photographed projects replace src/content/projects.ts.
+ */
+export const USES_SAMPLE_PROJECTS = true;
+export const isDemoMode = USES_SAMPLE_PROJECTS || company.phone === null || company.email === null;
 
 export const telHref = company.phoneE164 ? `tel:${company.phoneE164}` : null;
