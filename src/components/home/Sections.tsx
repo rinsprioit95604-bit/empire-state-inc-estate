@@ -21,7 +21,7 @@ export function TrustIntro() {
   ].filter(Boolean) as string[];
 
   return (
-    <section className="bg-canvas py-24 md:py-32" aria-labelledby="intro-title">
+    <section className="bg-canvas py-16 md:py-32" aria-labelledby="intro-title">
       <div className="container-x grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="dimension">About Empire State Inc.</p>
@@ -64,7 +64,7 @@ export function ServicesSection() {
   const lead = services.filter((s) => featured.includes(s.slug));
   const rest = services.filter((s) => !featured.includes(s.slug));
   return (
-    <section className="bg-canvas-alt py-24 md:py-32" aria-labelledby="services-title">
+    <section className="bg-canvas-alt py-16 md:py-32" aria-labelledby="services-title">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -114,7 +114,7 @@ export function ServicesSection() {
 
 export function FeaturedProjects() {
   return (
-    <section className="bg-canvas py-24 md:py-32" aria-labelledby="projects-title">
+    <section className="bg-canvas py-16 md:py-32" aria-labelledby="projects-title">
       <div className="container-x">
         <p className="dimension">Gallery</p>
         <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -132,7 +132,7 @@ export function FeaturedProjects() {
 
 export function WhyChooseUs() {
   return (
-    <section className="band-dark bg-canvas-alt py-24 text-fg md:py-32" aria-labelledby="why-title">
+    <section className="band-dark bg-canvas-alt py-16 text-fg md:py-32" aria-labelledby="why-title">
       <div className="container-x grid gap-14 md:grid-cols-12">
         <div className="md:col-span-4">
           <p className="dimension">Why choose us</p>
@@ -155,7 +155,7 @@ export function WhyChooseUs() {
 
 export function ProcessSection() {
   return (
-    <section className="bg-canvas py-24 md:py-32" aria-labelledby="process-title">
+    <section className="bg-canvas py-16 md:py-32" aria-labelledby="process-title">
       <div className="container-x">
         <p className="dimension">Our process</p>
         <h2 id="process-title" className="t-h2 mt-5 max-w-xl">Six steps from first call to final walkthrough.</h2>
@@ -175,7 +175,7 @@ export function ProcessSection() {
 
 export function ServiceAreas() {
   return (
-    <section className="bg-canvas-alt py-24 md:py-32" aria-labelledby="areas-title">
+    <section className="bg-canvas-alt py-16 md:py-32" aria-labelledby="areas-title">
       <div className="container-x grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="dimension">Service areas</p>
@@ -201,7 +201,7 @@ export async function Testimonials() {
   const items = await getPublishedTestimonials();
   if (items.length === 0) return null; // only genuine, approved reviews are ever shown
   return (
-    <section className="bg-canvas py-24 md:py-32" aria-labelledby="reviews-title">
+    <section className="bg-canvas py-16 md:py-32" aria-labelledby="reviews-title">
       <div className="container-x">
         <p className="dimension">Customer reviews</p>
         <h2 id="reviews-title" className="t-h2 mt-5">What homeowners say.</h2>
@@ -222,7 +222,7 @@ export async function Testimonials() {
 
 export function FaqSection() {
   return (
-    <section className="bg-canvas-alt py-24 md:py-32" aria-labelledby="faq-title">
+    <section className="bg-canvas-alt py-16 md:py-32" aria-labelledby="faq-title">
       <div className="container-x grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <p className="dimension">Questions</p>
@@ -237,7 +237,7 @@ export function FaqSection() {
 
 export function FinalCta() {
   return (
-    <section className="blueprint-grid band-dark py-24 text-fg md:py-32" aria-labelledby="cta-title">
+    <section className="blueprint-grid band-dark py-16 text-fg md:py-32" aria-labelledby="cta-title">
       <div className="container-x flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
         <h2 id="cta-title" className="t-h1 max-w-2xl">Let&apos;s build something beautiful together.</h2>
         <div className="flex flex-wrap gap-3">

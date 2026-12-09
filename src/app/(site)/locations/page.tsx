@@ -15,7 +15,7 @@ export default function LocationsPage() {
     <>
       <PageHeader title="Service areas" crumbs={[{ name: "Service Areas", path: "/locations" }]}
         lead="We serve homeowners throughout Indiana. These communities have dedicated local pages — if your town isn&apos;t listed, ask us; Indiana is our only market." />
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2">
           {cities.map((c) => (
             <article key={c.slug} className="bg-canvas p-8 md:p-10">

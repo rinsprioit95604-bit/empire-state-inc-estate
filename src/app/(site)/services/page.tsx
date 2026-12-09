@@ -16,7 +16,7 @@ export default function ServicesPage() {
     <>
       <PageHeader title="Our services" crumbs={[{ name: "Services", path: "/services" }]}
         lead="From new custom homes to single-room remodels, every project gets a written estimate, one project lead and a clear schedule." />
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x">
           <ul className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (

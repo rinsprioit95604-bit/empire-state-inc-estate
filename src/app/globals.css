@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 /* ───────────────────────── Empire State Inc. design tokens ─────────────────────────
-   Brand palette: charcoal / warm white / champagne gold. Colors are THEMABLE CSS variables:
+   Brand palette: deep navy / warm white / brass. Colors are THEMABLE CSS variables:
    light is the default, `html.dark` switches the whole site, and `.band-dark` (footer, blueprint
    sections) is always dark for contrast. Use semantic utilities (bg-canvas, text-fg, text-muted,
    border-line, text-accent-fg) — never raw hex — so both themes stay correct. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --c-canvas: #f8f7f4;      /* page background (warm white) */
-  --c-canvas-alt: #efece6;  /* alternate band */
+  --c-canvas: #f6f5f1;      /* page background (warm white) */
+  --c-canvas-alt: #ece9e1;  /* alternate band */
   --c-surface: #ffffff;     /* cards, forms */
-  --c-fg: #171b22;          /* text (deep charcoal) */
-  --c-muted: #5c5c5c;       /* secondary text, AA on canvas */
-  --c-line: #d9d4ca;
-  --c-accent-fg: #8a6d3b;   /* gold for text/lines on light (AA) */
-  --sky-top: #bcd0e4; --sky-bottom: #f1ede6; --ground: #7d9a63; --glow: 0.25; --window: #a9bccf;
+  --c-fg: #0f2236;          /* text (deep navy) */
+  --c-muted: #565e69;       /* secondary text, AA on canvas */
+  --c-line: #d6d2c6;
+  --c-accent-fg: #7e5b1f;   /* brass for text/lines on light (AA) */
+  --sky-top: #b9cce2; --sky-bottom: #f1efe9; --ground: #7d9a63; --glow: 0.25; --window: #a9bccf;
   color-scheme: light;
 }
 .dark, .band-dark, .blueprint-grid {
-  --c-canvas: #101319;
-  --c-canvas-alt: #171b22;
-  --c-surface: #1c212a;
-  --c-fg: #efede8;
-  --c-muted: #a7a7a7;
-  --c-line: #2c323c;
-  --c-accent-fg: #c5a46d;
-  --sky-top: #141a24; --sky-bottom: #2a2f3a; --ground: #1f281b; --glow: 0.85; --window: #ffcf8a;
+  --c-canvas: #0b1826;
+  --c-canvas-alt: #112035;
+  --c-surface: #172840;
+  --c-fg: #f1efea;
+  --c-muted: #a3adba;
+  --c-line: #263852;
+  --c-accent-fg: #d3a85e;
+  --sky-top: #12213a; --sky-bottom: #233552; --ground: #1f281b; --glow: 0.85; --window: #ffcf8a;
   color-scheme: dark;
 }
 .band-dark, .blueprint-grid { color: var(--c-fg); }
@@ -42,9 +42,9 @@
 }
 
 @theme {
-  --color-gold: #c5a46d;
-  --color-night: #101319;   /* static: image overlays, blueprint */
-  --color-snow: #f8f7f4;    /* static: text on images */
+  --color-gold: #b8893b;    /* brass */
+  --color-night: #0b1826;   /* static: image overlays, blueprint */
+  --color-snow: #f6f5f1;    /* static: text on images */
   --color-stone: #777777;
   --color-success: #2f7a56;
   --color-danger: #b0412e;
@@ -113,7 +113,7 @@
   }
   .btn:active { transform: translateY(1px); }
   .btn-gold { background: var(--color-gold); color: var(--color-night); }
-  .btn-gold:hover { background: #d4b682; }
+  .btn-gold:hover { background: #c99a4a; }
   .btn-dark { background: var(--c-fg); color: var(--c-canvas); }
   .btn-dark:hover { opacity: .88; }
   .btn-outline-light { border: 1px solid color-mix(in oklab, var(--c-fg) 38%, transparent); color: var(--c-fg); }
@@ -142,12 +142,12 @@
 
   /* Blueprint grid (used only in the construction-experience section and auth pages). */
   .blueprint-grid {
-    background-color: #0f1d33;
+    background-color: #0f2236;
     background-image:
-      linear-gradient(rgb(197 164 109 / .10) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(197 164 109 / .10) 1px, transparent 1px),
-      linear-gradient(rgb(197 164 109 / .05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(197 164 109 / .05) 1px, transparent 1px);
+      linear-gradient(rgb(184 137 59 / .10) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(184 137 59 / .10) 1px, transparent 1px),
+      linear-gradient(rgb(184 137 59 / .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(184 137 59 / .05) 1px, transparent 1px);
     background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   }
 
@@ -159,7 +159,7 @@
     transition: border-color .15s, box-shadow .15s;
   }
   .field:hover { border-color: color-mix(in oklab, var(--c-fg) 30%, var(--c-line)); }
-  .field:focus { outline: none; border-color: var(--c-accent-fg); box-shadow: 0 0 0 3px rgb(197 164 109 / .3); }
+  .field:focus { outline: none; border-color: var(--c-accent-fg); box-shadow: 0 0 0 3px rgb(184 137 59 / .3); }
   .field[aria-invalid="true"] { border-color: var(--color-danger); }
   textarea.field { min-height: 8rem; resize: vertical; }
   .field-error { color: var(--color-danger); font-size: .86rem; margin-top: .35rem; }
@@ -181,7 +181,7 @@
 
 /* Hero sky: daytime in light mode, dusk in dark mode */
 .hero-sky { background: radial-gradient(120% 85% at 72% 25%, var(--sky-top) 0%, var(--sky-bottom) 70%, var(--c-canvas) 100%); }
-.dark .hero-sky { background: radial-gradient(120% 80% at 75% 30%, #2b3546 0%, #161c27 55%, #101319 100%); }
+.dark .hero-sky { background: radial-gradient(120% 80% at 75% 30%, #22385a 0%, #11203a 55%, #0b1826 100%); }
 
 /* Smooth color cross-fade only while the theme is switching (not on every hover). */
 .theme-switching *, .theme-switching *::before, .theme-switching *::after {
@@ -192,11 +192,11 @@
 .esi-sparks {
   background-image:
     radial-gradient(circle, rgba(255,226,170,.95) 0 1.2px, transparent 2px),
-    radial-gradient(circle, rgba(197,164,109,.9) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(184,137,59,.9) 0 1px, transparent 1.8px),
     radial-gradient(circle, rgba(255,240,210,.8) 0 .8px, transparent 1.5px);
   background-size: 14px 38px, 18px 52px, 10px 30px;
   background-position: 0 0, 6px 10px, 3px 20px;
   animation: esi-sparks .9s linear infinite;
-  filter: drop-shadow(0 0 4px rgba(197,164,109,.8));
+  filter: drop-shadow(0 0 4px rgba(184,137,59,.8));
 }
 @keyframes esi-sparks { to { background-position: 0 -38px, 6px -42px, 3px -10px; } }

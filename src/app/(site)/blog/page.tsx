@@ -17,7 +17,7 @@ export default async function BlogPage() {
     <>
       <PageHeader title="Blog" crumbs={[{ name: "Blog", path: "/blog" }]}
         lead="Practical guidance for planning a build or remodel in Indiana." />
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-8">
             {posts.length === 0 ? (

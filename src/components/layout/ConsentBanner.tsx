@@ -43,9 +43,9 @@ export function ConsentBanner() {
       {custom && (
         <fieldset className="mt-4 space-y-3 text-sm">
           <legend className="sr-only">Cookie categories</legend>
-          <label className="flex items-start gap-3"><input type="checkbox" checked disabled className="mt-1 accent-[#c5a46d]" /> <span><b>Essential</b> — required for forms, sign-in and security.</span></label>
-          <label className="flex items-start gap-3"><input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} className="mt-1 accent-[#c5a46d]" /> <span><b>Analytics</b> — anonymous usage measurement (Google Analytics).</span></label>
-          <label className="flex items-start gap-3"><input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-1 accent-[#c5a46d]" /> <span><b>Advertising</b> — measure and personalize ads (Google Ads, Meta).</span></label>
+          <label className="flex items-start gap-3"><input type="checkbox" checked disabled className="mt-1 accent-[#b8893b]" /> <span><b>Essential</b> — required for forms, sign-in and security.</span></label>
+          <label className="flex items-start gap-3"><input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} className="mt-1 accent-[#b8893b]" /> <span><b>Analytics</b> — anonymous usage measurement (Google Analytics).</span></label>
+          <label className="flex items-start gap-3"><input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-1 accent-[#b8893b]" /> <span><b>Advertising</b> — measure and personalize ads (Google Ads, Meta).</span></label>
         </fieldset>
       )}
       <div className="mt-4 flex flex-wrap gap-2">

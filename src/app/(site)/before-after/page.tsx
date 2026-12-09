@@ -24,7 +24,7 @@ export default function BeforeAfterPage() {
           </div>
         </div>
       </section>
-      <section className="bg-canvas-alt py-16 md:py-24">
+      <section className="bg-canvas-alt py-12 md:py-24">
         <div className="container-x"><PhotoGallery initial={["Construction", "Kitchens", "Bathrooms"]} /></div>
       </section>
       <FinalCta />

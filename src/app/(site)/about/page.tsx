@@ -22,7 +22,7 @@ export default function AboutPage() {
     <>
       <PageHeader title="About Empire State Inc." crumbs={[{ name: "About", path: "/about" }]}
         lead="A full-service construction and remodeling company built around clear communication, careful planning and work we're proud to put our name on." />
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="space-y-6 text-lg leading-relaxed lg:col-span-7">
             <h2 className="t-h2">Building your dream home. Creating your future.</h2>

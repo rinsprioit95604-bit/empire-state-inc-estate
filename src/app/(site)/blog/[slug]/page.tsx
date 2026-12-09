@@ -40,7 +40,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         mainEntityOfPage: `${publicEnv.siteUrl}/blog/${post.slug}`, publisher: { "@type": "Organization", name: company.name },
       }} />
       <PageHeader title={post.title} lead={post.excerpt ?? undefined} crumbs={[{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }]} />
-      <article className="bg-canvas py-16 md:py-24">
+      <article className="bg-canvas py-12 md:py-24">
         <div className="container-x">
           <div className="mx-auto max-w-[68ch] space-y-6 text-lg leading-relaxed">
             {/* Plain-text paragraphs (rendered as text, never as HTML). Rich text editor arrives with the CMS in Phase 4. */}

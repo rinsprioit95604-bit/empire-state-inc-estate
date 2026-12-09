@@ -23,8 +23,8 @@ async function CopyrightYear() {
 export function Footer() {
   return (
     <footer className="band-dark bg-canvas text-fg/75">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-4">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-12 md:gap-12 md:py-16">
+        <div className="col-span-2 md:col-span-4">
           <Logo variant="light" />
           <p className="mt-5 max-w-sm text-[0.95rem]">{company.description}</p>
           <div className="mt-6 space-y-2 text-[0.95rem]">
@@ -50,9 +50,9 @@ export function Footer() {
           )}
         </div>
 
-        <nav aria-label="Services" className="md:col-span-4">
+        <nav aria-label="Services" className="col-span-2 md:col-span-4">
           <h2 className="font-sans text-sm font-semibold text-fg">Services</h2>
-          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-[0.93rem] sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.93rem]">
             {services.map((s) => (
               <li key={s.slug}><Link href={`/services/${s.slug}`} className="hover:text-accent-fg">{s.name}</Link></li>
             ))}

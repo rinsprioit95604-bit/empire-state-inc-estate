@@ -6,7 +6,7 @@
 export function LogoMark({ className = "h-9 w-9", title }: { className?: string; title?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
-      <path d="M5 21 24 6l19 15" fill="none" stroke="#C5A46D" strokeWidth="3" strokeLinecap="square" />
+      <path d="M5 21 24 6l19 15" fill="none" stroke="#b8893b" strokeWidth="3" strokeLinecap="square" />
       <rect x="12" y="22" width="24" height="3.4" fill="currentColor" />
       <rect x="12" y="29.3" width="17" height="3.4" fill="currentColor" />
       <rect x="12" y="36.6" width="24" height="3.4" fill="currentColor" />

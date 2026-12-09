@@ -13,7 +13,7 @@ export default function ConsultationPage() {
     <>
       <PageHeader title="Schedule a consultation" crumbs={[{ name: "Schedule a Consultation", path: "/consultation" }]}
         lead="Pick a preferred day and time. We'll confirm by your preferred contact method." />
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7"><ConsultationForm /></div>
           <aside className="lg:col-span-4 lg:col-start-9">

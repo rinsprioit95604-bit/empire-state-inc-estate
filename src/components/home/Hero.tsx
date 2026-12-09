@@ -40,14 +40,15 @@ export function Hero() {
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden bg-canvas text-fg" aria-labelledby="hero-title">
       <div className="hero-sky absolute inset-0 -z-10">
-        <HouseStill className={`h-full w-full transition-opacity duration-700 max-sm:translate-y-[22%] ${live ? "opacity-0" : "opacity-100 max-sm:opacity-45"}`} />
+        <HouseStill className={`h-full w-full transition-opacity duration-700 max-sm:translate-y-[30%] ${live ? "opacity-0" : "opacity-100 max-sm:opacity-70"}`} />
         {live && <HouseScene mode="hero" />}
         {/* legibility gradient behind the copy */}
-        <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-canvas from-0% via-canvas/75 via-30% to-transparent to-60%" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-canvas from-0% via-canvas/75 via-30% to-transparent to-60% max-sm:hidden" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-canvas from-0% via-canvas/90 via-55% to-transparent to-80% sm:hidden" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-canvas to-transparent" />
       </div>
 
-      <div className="container-x flex min-h-[100svh] flex-col justify-end pb-16 pt-32 md:pb-24">
+      <div className="container-x flex min-h-[100svh] flex-col justify-start pb-[38vh] pt-28 sm:justify-end sm:pb-16 sm:pt-32 md:pb-24">
         <motion.p {...rise(0.1)} className="dimension max-w-md">Serving homeowners across Indiana</motion.p>
         <motion.h1 {...rise(0.2)} id="hero-title" className="t-hero mt-6 max-w-[13ch] text-fg">
           Transforming Houses Into Dream Homes.
@@ -55,12 +56,12 @@ export function Hero() {
         <motion.p {...rise(0.35)} className="t-lead mt-6 max-w-xl text-fg/80">
           Your trusted partner for home construction, remodeling and renovation in Indiana.
         </motion.p>
-        <motion.div {...rise(0.5)} className="mt-9 flex flex-wrap items-center gap-3">
+        <motion.div {...rise(0.5)} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
           <Link href="/estimate" className="btn btn-gold">Request Free Estimate</Link>
           <Link href="/projects" className="btn btn-outline-light">View Our Projects</Link>
-          <PhoneLink className="btn text-fg/85 hover:text-accent-fg" label="Call our team" />
+          <PhoneLink className="btn text-fg/85 hover:text-accent-fg max-sm:hidden" label="Call our team" />
         </motion.div>
-        <p className="mt-10 text-xs text-fg/45">3D rendering for illustration.</p>
+        <p className="mt-6 text-xs text-fg/45 sm:mt-10">3D rendering for illustration.</p>
       </div>
     </section>
   );

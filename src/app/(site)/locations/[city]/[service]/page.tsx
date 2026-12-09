@@ -54,7 +54,7 @@ export default async function LocalServicePage({ params }: PageProps<"/locations
         </div>
       </PageHeader>
 
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             {page.body.slice(1).map((para) => <p key={para} className="t-lead prose-measure">{para}</p>)}
@@ -86,14 +86,14 @@ export default async function LocalServicePage({ params }: PageProps<"/locations
         </div>
       </section>
 
-      <section className="bg-canvas-alt py-20 md:py-28">
+      <section className="bg-canvas-alt py-14 md:py-28">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <h2 className="t-h2 md:col-span-4">{label} in {c.name}: common questions</h2>
           <div className="md:col-span-8"><Faq items={[...page.faqs, ...svc.faqs.slice(0, 1)]} /></div>
         </div>
       </section>
 
-      <section id="local-estimate" className="bg-canvas py-20 md:py-28">
+      <section id="local-estimate" className="bg-canvas py-14 md:py-28">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <h2 className="t-h2">Get your free {c.name} estimate.</h2>

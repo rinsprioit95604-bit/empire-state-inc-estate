@@ -58,7 +58,7 @@ export function Checkbox({ label, name, error, checked, onChange }: { label: Rea
       <label htmlFor={id} className="flex items-start gap-3 text-[0.95rem]">
         <input id={id} name={name} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)}
           aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-e` : undefined}
-          className="mt-1 h-4 w-4 shrink-0 accent-[#8a6d3b]" />
+          className="mt-1 h-4 w-4 shrink-0 accent-[#7e5b1f]" />
         <span>{label}</span>
       </label>
       {error && <p id={`${id}-e`} className="field-error ml-7" role="alert">{error}</p>}

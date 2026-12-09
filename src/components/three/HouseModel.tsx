@@ -20,7 +20,7 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-const BLUEPRINT = new THREE.Color("#C5A46D");
+const BLUEPRINT = new THREE.Color("#b8893b");
 
 type PartProps = {
   geometry: THREE.BufferGeometry;

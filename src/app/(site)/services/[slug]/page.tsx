@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </PageHeader>
 
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="t-lead prose-measure">{s.intro}</p>
@@ -111,7 +111,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <section className="bg-canvas-alt py-20 md:py-28">
+      <section className="bg-canvas-alt py-14 md:py-28">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <h2 className="t-h2 md:col-span-4">{s.name} questions</h2>
           <div className="md:col-span-8"><Faq items={s.faqs.map((f) => ({ q: f.q, a: f.a }))} /></div>

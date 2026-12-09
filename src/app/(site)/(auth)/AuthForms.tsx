@@ -94,12 +94,12 @@ export function RegisterForm() {
           hint="At least 10 characters, including a letter and a number." error={fe.password} />
         <div className="space-y-4 sm:col-span-2">
           <label className="flex items-start gap-3 text-[0.95rem]">
-            <input type="checkbox" name="acceptTerms" className="mt-1 h-4 w-4 accent-[#8a6d3b]" aria-invalid={fe.acceptTerms ? true : undefined} />
+            <input type="checkbox" name="acceptTerms" className="mt-1 h-4 w-4 accent-[#7e5b1f]" aria-invalid={fe.acceptTerms ? true : undefined} />
             <span>I agree to the <Link href="/terms" className="underline" target="_blank">Terms &amp; Conditions</Link> and <Link href="/privacy-policy" className="underline" target="_blank">Privacy Policy</Link>. <span className="text-danger" aria-hidden>*</span></span>
           </label>
           {fe.acceptTerms && <p className="field-error ml-7" role="alert">{fe.acceptTerms}</p>}
           <label className="flex items-start gap-3 text-[0.95rem]">
-            <input type="checkbox" name="marketingOptIn" className="mt-1 h-4 w-4 accent-[#8a6d3b]" />
+            <input type="checkbox" name="marketingOptIn" className="mt-1 h-4 w-4 accent-[#7e5b1f]" />
             <span>{MARKETING_CONSENT_TEXT}</span>
           </label>
         </div>

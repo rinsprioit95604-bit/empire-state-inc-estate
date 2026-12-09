@@ -15,7 +15,7 @@ export default function EstimatePage() {
     <>
       <PageHeader title="Request a free estimate" crumbs={[{ name: "Free Estimate", path: "/estimate" }]}
         lead="Tell us about your property and project. It takes about three minutes, and there's no obligation." />
-      <section className="bg-canvas py-16 md:py-24">
+      <section className="bg-canvas py-12 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <Suspense fallback={<div className="h-[36rem] rounded-sm border border-line bg-surface" />}>

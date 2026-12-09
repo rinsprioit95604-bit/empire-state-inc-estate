@@ -24,7 +24,7 @@ export default function ProcessPage() {
     <>
       <PageHeader title="Our construction process" crumbs={[{ name: "Our Process", path: "/process" }]}
         lead="Six steps, each with a clear outcome, so you always know where your project stands and what comes next." />
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x">
           <ol className="relative border-l border-line pl-10 md:pl-16">
             {processSteps.map((s) => (

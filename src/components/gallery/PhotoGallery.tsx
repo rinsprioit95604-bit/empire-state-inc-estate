@@ -90,7 +90,7 @@ export function PhotoGallery({ initial = [] as PhotoCategory[], compact = false,
                   <li key={c}>
                     <label className="flex cursor-pointer items-center justify-between gap-3 text-[0.95rem]">
                       <span className="flex items-center gap-3">
-                        <input type="checkbox" checked={selected.includes(c)} onChange={() => toggle(c)} className="h-4 w-4 accent-[#8a6d3b]" />
+                        <input type="checkbox" checked={selected.includes(c)} onChange={() => toggle(c)} className="h-4 w-4 accent-[#7e5b1f]" />
                         {c}
                       </span>
                       <span className="text-xs text-muted">{count(c)}</span>

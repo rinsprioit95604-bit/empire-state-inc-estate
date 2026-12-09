@@ -12,19 +12,19 @@ type Result = { status: "sent" | "skipped" | "failed"; id?: string; error?: stri
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export function layout(title: string, bodyHtml: string, footerNote = "") {
-  return `<!doctype html><html><body style="margin:0;background:#F8F7F4;font-family:Manrope,Segoe UI,Arial,sans-serif;color:#171B22">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F7F4;padding:32px 12px"><tr><td align="center">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #D9D4CA">
-<tr><td style="background:#171B22;padding:24px 32px"><span style="font-family:Georgia,serif;font-size:22px;color:#F8F7F4">Empire State Inc.</span><br><span style="font-size:12px;color:#C5A46D">Construction &amp; Remodeling</span></td></tr>
-<tr><td style="height:3px;background:#C5A46D"></td></tr>
+  return `<!doctype html><html><body style="margin:0;background:#f6f5f1;font-family:Manrope,Segoe UI,Arial,sans-serif;color:#0f2236">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f5f1;padding:32px 12px"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #d6d2c6">
+<tr><td style="background:#0f2236;padding:24px 32px"><span style="font-family:Georgia,serif;font-size:22px;color:#f6f5f1">Empire State Inc.</span><br><span style="font-size:12px;color:#b8893b">Construction &amp; Remodeling</span></td></tr>
+<tr><td style="height:3px;background:#b8893b"></td></tr>
 <tr><td style="padding:32px"><h1 style="font-family:Georgia,serif;font-weight:500;font-size:24px;margin:0 0 16px">${esc(title)}</h1>${bodyHtml}</td></tr>
-<tr><td style="padding:20px 32px;border-top:1px solid #D9D4CA;font-size:12px;color:#5C5C5C">${company.name} — serving homeowners across Indiana, Indiana.${
+<tr><td style="padding:20px 32px;border-top:1px solid #d6d2c6;font-size:12px;color:#565e69">${company.name} — serving homeowners across Indiana, Indiana.${
     company.phone ? `<br>${esc(company.phone)}` : ""}${footerNote ? `<br><br>${footerNote}` : ""}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
 const row = (k: string, v?: string | null) =>
-  v ? `<tr><td style="padding:6px 12px 6px 0;color:#5C5C5C;font-size:14px;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;font-size:14px">${esc(v)}</td></tr>` : "";
+  v ? `<tr><td style="padding:6px 12px 6px 0;color:#565e69;font-size:14px;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;font-size:14px">${esc(v)}</td></tr>` : "";
 
 export async function sendEmail(to: string | string[], subject: string, html: string, replyTo?: string): Promise<Result> {
   const key = process.env.RESEND_API_KEY;
@@ -53,17 +53,17 @@ export function estimateConfirmationEmail(l: LeadSummary) {
   const body = `<p style="font-size:15px;line-height:1.6">Hi ${esc(l.firstName)},</p>
 <p style="font-size:15px;line-height:1.6">Thank you for contacting Empire State Inc. We've received your request for <b>${esc(l.service)}</b>.
 Our team will review the details and reach out by your preferred contact method to schedule a consultation.</p>
-<p style="font-size:15px;line-height:1.6;background:#F8F7F4;border-left:3px solid #C5A46D;padding:12px 16px">Your inquiry ID: <b>${esc(l.inquiryCode)}</b></p>
+<p style="font-size:15px;line-height:1.6;background:#f6f5f1;border-left:3px solid #b8893b;padding:12px 16px">Your inquiry ID: <b>${esc(l.inquiryCode)}</b></p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:8px">${row("Service", l.service)}${row("Property", [l.address, l.city].filter(Boolean).join(", "))}${row("Budget range", l.budget)}${row("Desired start", l.desiredStart)}</table>
-<p style="font-size:14px;line-height:1.6;color:#5C5C5C;margin-top:20px">Please note: any estimate is prepared after we assess your project in person. We don't quote fixed prices before an assessment.</p>
-<p style="margin-top:24px"><a href="${publicEnv.siteUrl}/register" style="background:#C5A46D;color:#101319;padding:12px 20px;text-decoration:none;font-weight:600;display:inline-block">Create an account to track your request</a></p>`;
+<p style="font-size:14px;line-height:1.6;color:#565e69;margin-top:20px">Please note: any estimate is prepared after we assess your project in person. We don't quote fixed prices before an assessment.</p>
+<p style="margin-top:24px"><a href="${publicEnv.siteUrl}/register" style="background:#b8893b;color:#0b1826;padding:12px 20px;text-decoration:none;font-weight:600;display:inline-block">Create an account to track your request</a></p>`;
   return { subject: `We received your estimate request (${l.inquiryCode})`, html: layout("Your estimate request is in.", body) };
 }
 
 export function adminLeadEmail(l: LeadSummary) {
   const body = `<table role="presentation" cellpadding="0" cellspacing="0">${row("Inquiry", l.inquiryCode)}${row("Name", `${l.firstName} ${l.lastName}`)}${row("Email", l.email)}${row("Phone", l.phone)}${row("Prefers", l.preferredContact)}${row("Service", l.service)}${row("Address", l.address)}${row("City", l.city)}${row("Budget", l.budget)}${row("Start", l.desiredStart)}${row("Timeline", l.timeline)}${row("Files", l.files ? String(l.files) : undefined)}${row("Source", l.source)}${row("Attribution", l.attribution)}</table>
-${l.description ? `<p style="font-size:14px;line-height:1.6;white-space:pre-wrap;background:#F8F7F4;padding:12px 16px;margin-top:16px">${esc(l.description)}</p>` : ""}
-<p style="margin-top:20px"><a href="${publicEnv.siteUrl}/admin/leads" style="color:#8A6D3B">Open in admin CRM</a></p>`;
+${l.description ? `<p style="font-size:14px;line-height:1.6;white-space:pre-wrap;background:#f6f5f1;padding:12px 16px;margin-top:16px">${esc(l.description)}</p>` : ""}
+<p style="margin-top:20px"><a href="${publicEnv.siteUrl}/admin/leads" style="color:#7e5b1f">Open in admin CRM</a></p>`;
   return { subject: `New lead: ${l.service} — ${l.firstName} ${l.lastName}${l.city ? ` (${l.city})` : ""}`, html: layout("New inquiry received", body) };
 }
 

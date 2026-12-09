@@ -17,7 +17,7 @@ export default function ContactPage() {
     <>
       <PageHeader title="Contact us" crumbs={[{ name: "Contact", path: "/contact" }]}
         lead="Questions about a project, an existing request or working with us? Send a message and our team will reply." />
-      <section className="bg-canvas py-20 md:py-28">
+      <section className="bg-canvas py-14 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7"><ContactForm /></div>
           <aside className="space-y-10 lg:col-span-4 lg:col-start-9">

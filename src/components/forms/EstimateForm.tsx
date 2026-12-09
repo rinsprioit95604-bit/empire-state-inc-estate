@@ -193,7 +193,7 @@ export function EstimateForm({ compact = false, defaultService, defaultCity }: {
                 <div className="flex gap-6 pt-2">
                   {(["residential", "commercial"] as const).map((u) => (
                     <label key={u} className="flex items-center gap-2 capitalize">
-                      <input type="radio" name="propertyUse" value={u} checked={data.propertyUse === u} onChange={() => set("propertyUse", u)} className="accent-[#8a6d3b]" /> {u}
+                      <input type="radio" name="propertyUse" value={u} checked={data.propertyUse === u} onChange={() => set("propertyUse", u)} className="accent-[#7e5b1f]" /> {u}
                     </label>
                   ))}
                 </div>
@@ -237,7 +237,7 @@ export function EstimateForm({ compact = false, defaultService, defaultCity }: {
                 <legend className="field-label">Preferred contact method</legend>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
                   {([["phone", "Phone call"], ["text", "Text message"], ["email", "Email"], ["any", "Any"]] as const).map(([v, l]) => (
-                    <label key={v} className="flex items-center gap-2"><input type="radio" name="preferredContact" value={v} checked={data.preferredContact === v} onChange={() => set("preferredContact", v)} className="accent-[#8a6d3b]" /> {l}</label>
+                    <label key={v} className="flex items-center gap-2"><input type="radio" name="preferredContact" value={v} checked={data.preferredContact === v} onChange={() => set("preferredContact", v)} className="accent-[#7e5b1f]" /> {l}</label>
                   ))}
                 </div>
               </fieldset>

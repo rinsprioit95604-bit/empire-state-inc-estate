@@ -14,7 +14,7 @@ export default function GalleryPage() {
     <>
       <PageHeader title="Renovation photo gallery" crumbs={[{ name: "Gallery", path: "/gallery" }]}
         lead="Filter by project type and open any photo to see it full size. These are inspiration photos; photographs of completed Empire State Inc. projects will be added as they are documented." />
-      <section className="bg-canvas py-16 md:py-24">
+      <section className="bg-canvas py-12 md:py-24">
         <div className="container-x"><PhotoGallery /></div>
       </section>
       <FinalCta />

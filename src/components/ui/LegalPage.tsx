@@ -7,7 +7,7 @@ export function LegalPage({ title, path, updated, sections }: { title: string; p
   return (
     <>
       <PageHeader title={title} crumbs={[{ name: title, path }]} lead={`Last updated ${updated}`} />
-      <section className="bg-canvas py-16 md:py-24">
+      <section className="bg-canvas py-12 md:py-24">
         <div className="container-x">
           <div className="mx-auto max-w-[70ch]">
             <p className="mb-10 rounded-xs border border-dashed border-accent-fg/60 bg-canvas-alt p-4 text-sm text-muted">

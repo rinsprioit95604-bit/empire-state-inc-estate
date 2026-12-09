@@ -33,11 +33,11 @@ export function PreferencesForm({ initial }: { initial: { preferred_contact_meth
         <legend className="field-label">Preferred contact method</legend>
         <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
           {[["phone", "Phone"], ["text", "Text"], ["email", "Email"], ["any", "Any"]].map(([v, l]) => (
-            <label key={v} className="flex items-center gap-2"><input type="radio" name="preferred_contact_method" value={v} defaultChecked={initial.preferred_contact_method === v} className="accent-[#8a6d3b]" /> {l}</label>
+            <label key={v} className="flex items-center gap-2"><input type="radio" name="preferred_contact_method" value={v} defaultChecked={initial.preferred_contact_method === v} className="accent-[#7e5b1f]" /> {l}</label>
           ))}
         </div>
       </fieldset>
-      <label className="flex items-start gap-3"><input type="checkbox" name="marketing_email_opt_in" defaultChecked={initial.marketing_email_opt_in} className="mt-1 h-4 w-4 accent-[#8a6d3b]" /> <span>Send me occasional emails about home projects and offers. (You can unsubscribe at any time.)</span></label>
+      <label className="flex items-start gap-3"><input type="checkbox" name="marketing_email_opt_in" defaultChecked={initial.marketing_email_opt_in} className="mt-1 h-4 w-4 accent-[#7e5b1f]" /> <span>Send me occasional emails about home projects and offers. (You can unsubscribe at any time.)</span></label>
       <div className="flex items-center gap-4"><button className="btn btn-dark" disabled={pending}>{pending ? "Saving…" : "Save preferences"}</button><Feedback s={s} /></div>
     </form>
   );

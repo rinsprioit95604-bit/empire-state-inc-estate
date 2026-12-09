@@ -84,7 +84,7 @@ export function ConsultationForm() {
         <legend className="field-label">Meeting type</legend>
         <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
           {([["onsite", "At my home"], ["phone", "Phone call"], ["video", "Video call"]] as const).map(([val, l]) => (
-            <label key={val} className="flex items-center gap-2"><input type="radio" name="meetingMode" checked={v.meetingMode === val} onChange={() => set("meetingMode", val)} className="accent-[#8a6d3b]" /> {l}</label>
+            <label key={val} className="flex items-center gap-2"><input type="radio" name="meetingMode" checked={v.meetingMode === val} onChange={() => set("meetingMode", val)} className="accent-[#7e5b1f]" /> {l}</label>
           ))}
         </div>
       </fieldset>

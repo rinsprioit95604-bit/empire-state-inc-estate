@@ -28,7 +28,7 @@ export default function HomePage() {
       <Suspense fallback={null}>
         <Testimonials />
       </Suspense>
-      <section id="estimate" className="bg-canvas py-24 md:py-32" aria-labelledby="home-estimate-title">
+      <section id="estimate" className="bg-canvas py-16 md:py-32" aria-labelledby="home-estimate-title">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="dimension">Free estimate</p>

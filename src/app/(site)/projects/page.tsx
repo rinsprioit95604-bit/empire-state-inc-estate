@@ -15,7 +15,7 @@ export default function ProjectsPage() {
     <>
       <PageHeader title="Our projects" crumbs={[{ name: "Projects", path: "/projects" }]}
         lead="Case studies of completed Empire State Inc. work — location, scope, timeline and before-and-after photos — will be published here as projects are documented." />
-      <section className="bg-canvas py-16 md:py-24">
+      <section className="bg-canvas py-12 md:py-24">
         <div className="container-x">
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
