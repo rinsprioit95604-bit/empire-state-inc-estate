@@ -23,12 +23,12 @@ export function ThankYou() {
       <h1 className="t-h1 mt-6">Thank you. We&apos;ve got your request.</h1>
       {valid && inquiry !== "ESI-RECEIVED" && (
         <div className="mt-10 border-l-2 border-gold pl-6">
-          <p className="text-warm/70">Your inquiry ID</p>
-          <p className="mt-1 font-display text-4xl tracking-wide text-gold">{inquiry}</p>
-          <p className="mt-2 text-sm text-warm/60">Keep this for your records. It&apos;s also in your confirmation email.</p>
+          <p className="text-fg/70">Your inquiry ID</p>
+          <p className="mt-1 font-display text-4xl tracking-wide text-accent-fg">{inquiry}</p>
+          <p className="mt-2 text-sm text-fg/60">Keep this for your records. It&apos;s also in your confirmation email.</p>
         </div>
       )}
-      <p className="t-lead mt-10 text-warm/80">
+      <p className="t-lead mt-10 text-fg/80">
         Our team will review your project and contact you by your preferred method to schedule a consultation. Any estimate is
         prepared after we assess the project — we don&apos;t quote fixed prices before then.
       </p>

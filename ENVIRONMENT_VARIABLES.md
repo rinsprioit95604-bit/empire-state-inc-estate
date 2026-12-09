@@ -21,5 +21,10 @@ Never commit real values. `NEXT_PUBLIC_*` values are embedded in browser code �
 | `NEXT_PUBLIC_META_PIXEL_ID` | For Meta ads | Public | Meta Pixel ID. Loads only after advertising consent |
 | `META_CAPI_ACCESS_TOKEN` | For Meta ads | **Server only** | Conversions API token (Events Manager → Settings) |
 | `META_CAPI_TEST_EVENT_CODE` | No | Server | Sends CAPI events to Events Manager → Test events while validating |
+| `WHATSAPP_ACCESS_TOKEN` | For WhatsApp alerts | **Server only** | Permanent System User token (Meta Business) |
+| `WHATSAPP_PHONE_NUMBER_ID` | For WhatsApp alerts | Server | ID of the sending WhatsApp Business number |
+| `WHATSAPP_NOTIFY_TO` | For WhatsApp alerts | Server | Recipient number(s), digits with country code, comma-separated, e.g. `15594889180` |
+| `WHATSAPP_TEMPLATE_NAME` | Recommended | Server | Approved template (`new_lead_alert`); blank = plain text (24h window only) |
+| `WHATSAPP_TEMPLATE_LANG` | No | Server | Template language code, default `en_US` |
 
 Vercel sets `VERCEL_ENV` automatically; non-production deployments are served with `robots.txt` disallowing all crawling.

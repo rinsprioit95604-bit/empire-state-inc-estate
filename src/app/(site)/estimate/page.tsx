@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Request a Free Estimate",
-  description: "Request a free, no-obligation estimate for home construction or remodeling in Indianapolis, Carmel, Fishers or Noblesville.",
+  description: "Request a free, no-obligation estimate for home construction or remodeling anywhere in Indiana.",
   path: "/estimate",
 });
 
@@ -15,10 +15,10 @@ export default function EstimatePage() {
     <>
       <PageHeader title="Request a free estimate" crumbs={[{ name: "Free Estimate", path: "/estimate" }]}
         lead="Tell us about your property and project. It takes about three minutes, and there's no obligation." />
-      <section className="bg-warm py-16 md:py-24">
+      <section className="bg-canvas py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <Suspense fallback={<div className="h-[36rem] rounded-sm border border-line bg-white" />}>
+            <Suspense fallback={<div className="h-[36rem] rounded-sm border border-line bg-surface" />}>
               <EstimateForm />
             </Suspense>
           </div>
@@ -32,13 +32,13 @@ export default function EstimatePage() {
                 ["Written estimate", "After assessing the project, we prepare a detailed written estimate."],
               ].map(([t, b], i) => (
                 <li key={t} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold text-sm font-semibold text-gold-deep">{i + 1}</span>
-                  <span><b className="block">{t}</b><span className="text-stone-dark">{b}</span></span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold text-sm font-semibold text-accent-fg">{i + 1}</span>
+                  <span><b className="block">{t}</b><span className="text-muted">{b}</span></span>
                 </li>
               ))}
             </ol>
             <div className="mt-10 border-t border-line pt-6">
-              <p className="text-stone-dark">Prefer to talk?</p>
+              <p className="text-muted">Prefer to talk?</p>
               <PhoneLink className="btn btn-outline mt-3" />
             </div>
           </aside>

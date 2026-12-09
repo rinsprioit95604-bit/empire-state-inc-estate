@@ -38,29 +38,29 @@ export function Hero() {
     reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay, ease: [0.2, 0.7, 0.1, 1] as const } };
 
   return (
-    <section className="on-dark relative isolate min-h-[100svh] overflow-hidden bg-ink text-warm" aria-labelledby="hero-title">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_75%_30%,#2b3546_0%,#161c27_55%,#101319_100%)]">
+    <section className="relative isolate min-h-[100svh] overflow-hidden bg-canvas text-fg" aria-labelledby="hero-title">
+      <div className="hero-sky absolute inset-0 -z-10">
         <HouseStill className={`h-full w-full transition-opacity duration-700 max-sm:translate-y-[22%] ${live ? "opacity-0" : "opacity-100 max-sm:opacity-45"}`} />
         {live && <HouseScene mode="hero" />}
         {/* legibility gradient behind the copy */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#101319_0%,rgba(16,19,25,.78)_30%,rgba(16,19,25,.1)_58%,transparent_100%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-canvas from-0% via-canvas/75 via-30% to-transparent to-60%" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-canvas to-transparent" />
       </div>
 
       <div className="container-x flex min-h-[100svh] flex-col justify-end pb-16 pt-32 md:pb-24">
-        <motion.p {...rise(0.1)} className="dimension max-w-md">Indianapolis, Carmel, Fishers &amp; Noblesville</motion.p>
-        <motion.h1 {...rise(0.2)} id="hero-title" className="t-hero mt-6 max-w-[13ch] text-warm">
+        <motion.p {...rise(0.1)} className="dimension max-w-md">Serving homeowners across Indiana</motion.p>
+        <motion.h1 {...rise(0.2)} id="hero-title" className="t-hero mt-6 max-w-[13ch] text-fg">
           Transforming Houses Into Dream Homes.
         </motion.h1>
-        <motion.p {...rise(0.35)} className="t-lead mt-6 max-w-xl text-warm/80">
+        <motion.p {...rise(0.35)} className="t-lead mt-6 max-w-xl text-fg/80">
           Your trusted partner for home construction, remodeling and renovation in Indiana.
         </motion.p>
         <motion.div {...rise(0.5)} className="mt-9 flex flex-wrap items-center gap-3">
           <Link href="/estimate" className="btn btn-gold">Request Free Estimate</Link>
           <Link href="/projects" className="btn btn-outline-light">View Our Projects</Link>
-          <PhoneLink className="btn text-warm/85 hover:text-gold" label="Call our team" />
+          <PhoneLink className="btn text-fg/85 hover:text-accent-fg" label="Call our team" />
         </motion.div>
-        <p className="mt-10 text-xs text-warm/45">3D rendering for illustration.</p>
+        <p className="mt-10 text-xs text-fg/45">3D rendering for illustration.</p>
       </div>
     </section>
   );

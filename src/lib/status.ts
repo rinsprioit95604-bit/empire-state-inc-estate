@@ -25,8 +25,8 @@ export const STATUS_LABEL: Record<string, string> = {
 export function statusTone(s: string) {
   if (["completed", "approved", "confirmed"].includes(s)) return "bg-success/10 text-success border-success/30";
   if (["cancelled", "lost", "rejected"].includes(s)) return "bg-danger/10 text-danger border-danger/30";
-  if (["in_progress", "project_scheduled", "rescheduled"].includes(s)) return "bg-gold/15 text-gold-deep border-gold/40";
-  return "bg-paper text-charcoal border-line";
+  if (["in_progress", "project_scheduled", "rescheduled"].includes(s)) return "bg-gold/15 text-accent-fg border-gold/40";
+  return "bg-canvas-alt text-fg border-line";
 }
 
 export const fmtDate = (d?: string | null, opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" }) =>

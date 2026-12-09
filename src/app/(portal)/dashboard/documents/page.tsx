@@ -20,7 +20,7 @@ async function Documents() {
       {!data?.length ? (
         <Empty title="No documents yet" body="Files you upload with an estimate request, and documents we share with you, will be listed here." />
       ) : (
-        <ul className="mt-8 divide-y divide-line rounded-sm border border-line bg-white">
+        <ul className="mt-8 divide-y divide-line rounded-sm border border-line bg-surface">
           {data.map((d) => {
             const lead = d.leads as unknown as { inquiry_code: string } | null;
             const project = d.projects as unknown as { name: string } | null;
@@ -28,7 +28,7 @@ async function Documents() {
               <li key={d.id} className="flex flex-wrap items-center justify-between gap-4 p-4">
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{d.file_name}</p>
-                  <p className="text-sm capitalize text-stone-dark">
+                  <p className="text-sm capitalize text-muted">
                     {d.category}, {(d.size_bytes / 1024 / 1024).toFixed(1)} MB, {fmtDate(d.created_at)}
                     {project ? `, ${project.name}` : lead ? `, ${lead.inquiry_code}` : ""}
                   </p>

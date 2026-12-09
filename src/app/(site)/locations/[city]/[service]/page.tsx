@@ -54,7 +54,7 @@ export default async function LocalServicePage({ params }: PageProps<"/locations
         </div>
       </PageHeader>
 
-      <section className="bg-warm py-20 md:py-28">
+      <section className="bg-canvas py-20 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             {page.body.slice(1).map((para) => <p key={para} className="t-lead prose-measure">{para}</p>)}
@@ -66,13 +66,13 @@ export default async function LocalServicePage({ params }: PageProps<"/locations
             </ul>
             <h2 className="t-h3 mt-12">Included in our {svc.name.toLowerCase()} service</h2>
             <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-              {svc.includes.slice(0, 6).map((i) => <li key={i} className="border-b border-line py-3 text-stone-dark">{i}</li>)}
+              {svc.includes.slice(0, 6).map((i) => <li key={i} className="border-b border-line py-3 text-muted">{i}</li>)}
             </ul>
           </div>
           <aside className="lg:col-span-4 lg:col-start-9">
-            <div className="rounded-sm border border-line bg-paper p-7">
-              <ServiceGlyph visual={svc.visual} className="h-20 w-32 text-gold-deep" />
-              <p className="mt-4 text-sm text-stone-dark">Project photos from {c.name} will be added here as projects are completed and documented.</p>
+            <div className="rounded-sm border border-line bg-canvas-alt p-7">
+              <ServiceGlyph visual={svc.visual} className="h-20 w-32 text-accent-fg" />
+              <p className="mt-4 text-sm text-muted">Project photos from {c.name} will be added here as projects are completed and documented.</p>
             </div>
             <h2 className="mt-10 font-sans text-sm font-semibold">More services in {c.name}</h2>
             <ul className="mt-3 space-y-2">
@@ -86,21 +86,21 @@ export default async function LocalServicePage({ params }: PageProps<"/locations
         </div>
       </section>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="bg-canvas-alt py-20 md:py-28">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <h2 className="t-h2 md:col-span-4">{label} in {c.name}: common questions</h2>
           <div className="md:col-span-8"><Faq items={[...page.faqs, ...svc.faqs.slice(0, 1)]} /></div>
         </div>
       </section>
 
-      <section id="local-estimate" className="bg-warm py-20 md:py-28">
+      <section id="local-estimate" className="bg-canvas py-20 md:py-28">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <h2 className="t-h2">Get your free {c.name} estimate.</h2>
-            <p className="mt-4 text-stone-dark">No obligation. We&apos;ll follow up to schedule a consultation at your {c.name} home.</p>
+            <p className="mt-4 text-muted">No obligation. We&apos;ll follow up to schedule a consultation at your {c.name} home.</p>
           </div>
           <div className="md:col-span-8">
-            <Suspense fallback={<div className="h-[32rem] rounded-sm border border-line bg-white" />}>
+            <Suspense fallback={<div className="h-[32rem] rounded-sm border border-line bg-surface" />}>
               <EstimateForm compact defaultService={svc.slug} defaultCity={c.name} />
             </Suspense>
           </div>

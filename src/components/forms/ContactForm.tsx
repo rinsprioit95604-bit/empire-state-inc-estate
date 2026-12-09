@@ -40,15 +40,15 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-sm border border-line bg-white p-8" role="status">
+      <div className="rounded-sm border border-line bg-surface p-8" role="status">
         <h2 className="font-display text-2xl">Message sent.</h2>
-        <p className="mt-3 text-stone-dark">Thanks, {v.name.split(" ")[0]}. We&apos;ll reply by email{v.phone ? " or phone" : ""} soon.</p>
+        <p className="mt-3 text-muted">Thanks, {v.name.split(" ")[0]}. We&apos;ll reply by email{v.phone ? " or phone" : ""} soon.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} noValidate className="relative grid gap-5 rounded-sm border border-line bg-white p-6 sm:grid-cols-2 md:p-8">
+    <form onSubmit={submit} noValidate className="relative grid gap-5 rounded-sm border border-line bg-surface p-6 sm:grid-cols-2 md:p-8">
       <Honeypot />
       <TextField label="Name" name="name" required autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} error={errors.name} />
       <TextField label="Email" name="email" type="email" required autoComplete="email" value={v.email} onChange={(e) => set("email", e.target.value)} error={errors.email} />

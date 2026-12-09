@@ -27,11 +27,11 @@ async function Projects() {
           {projects.map((p) => {
             const stageIdx = PROJECT_STAGES.indexOf(p.status as (typeof PROJECT_STAGES)[number]);
             return (
-              <li key={p.id} id={p.id} className="rounded-sm border border-line bg-white p-6 scroll-mt-24">
+              <li key={p.id} id={p.id} className="rounded-sm border border-line bg-surface p-6 scroll-mt-24">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <h2 className="font-display text-2xl">{p.name}</h2>
-                    <p className="text-sm text-stone-dark">{p.project_code}{p.address ? `, ${p.address}` : ""}{p.city ? `, ${p.city}` : ""}</p>
+                    <p className="text-sm text-muted">{p.project_code}{p.address ? `, ${p.address}` : ""}{p.city ? `, ${p.city}` : ""}</p>
                   </div>
                   <StatusBadge status={p.status} />
                 </div>
@@ -44,15 +44,15 @@ async function Projects() {
                 {stageIdx >= 0 && (
                   <ol className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Project stages">
                     {PROJECT_STAGES.map((s, i) => (
-                      <li key={s} aria-current={i === stageIdx ? "step" : undefined} className={i <= stageIdx ? "font-semibold" : "text-stone-dark"}>
+                      <li key={s} aria-current={i === stageIdx ? "step" : undefined} className={i <= stageIdx ? "font-semibold" : "text-muted"}>
                         <span aria-hidden className={`mr-2 inline-block h-2 w-2 rounded-full ${i <= stageIdx ? "bg-gold" : "bg-line"}`} />{STATUS_LABEL[s]}
                       </li>
                     ))}
                   </ol>
                 )}
                 <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
-                  <div><dt className="text-stone-dark">Start date</dt><dd>{fmtDate(p.start_date)}</dd></div>
-                  <div><dt className="text-stone-dark">Expected completion</dt><dd>{fmtDate(p.expected_completion)}</dd></div>
+                  <div><dt className="text-muted">Start date</dt><dd>{fmtDate(p.start_date)}</dd></div>
+                  <div><dt className="text-muted">Expected completion</dt><dd>{fmtDate(p.expected_completion)}</dd></div>
                 </dl>
                 {p.project_updates?.length > 0 && (
                   <div className="mt-8">
@@ -60,10 +60,10 @@ async function Projects() {
                     <ol className="mt-4 space-y-5 border-l border-line pl-5">
                       {p.project_updates.map((u) => (
                         <li key={u.id} className="relative">
-                          <span aria-hidden className="absolute -left-[1.62rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-gold bg-white" />
+                          <span aria-hidden className="absolute -left-[1.62rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-gold bg-surface" />
                           <p className="font-semibold">{u.title}</p>
-                          <p className="text-xs text-stone-dark">{fmtDate(u.created_at)}{u.progress_percent != null ? `, ${u.progress_percent}% complete` : ""}</p>
-                          {u.body && <p className="mt-1 text-sm text-stone-dark">{u.body}</p>}
+                          <p className="text-xs text-muted">{fmtDate(u.created_at)}{u.progress_percent != null ? `, ${u.progress_percent}% complete` : ""}</p>
+                          {u.body && <p className="mt-1 text-sm text-muted">{u.body}</p>}
                         </li>
                       ))}
                     </ol>

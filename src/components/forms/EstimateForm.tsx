@@ -151,14 +151,14 @@ export function EstimateForm({ compact = false, defaultService, defaultCity }: {
   const motionProps = reduce ? {} : { initial: { opacity: 0, x: 16 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -16 }, transition: { duration: 0.25 } };
 
   return (
-    <form onSubmit={submit} noValidate className={`relative rounded-sm border border-line bg-white ${compact ? "p-6 md:p-8" : "p-6 md:p-10"}`} aria-describedby="estimate-note">
+    <form onSubmit={submit} noValidate className={`relative rounded-sm border border-line bg-surface ${compact ? "p-6 md:p-8" : "p-6 md:p-10"}`} aria-describedby="estimate-note">
       <Honeypot />
       {/* Progress */}
       <ol className="mb-8 grid grid-cols-4 gap-2" aria-label="Form progress">
         {steps.map((s, i) => (
           <li key={s} aria-current={i === step ? "step" : undefined}>
             <span className={`block h-0.5 transition-colors duration-300 ${i <= step ? "bg-gold" : "bg-line"}`} />
-            <span className={`mt-2 hidden text-xs font-semibold sm:block ${i === step ? "text-charcoal" : "text-stone-dark"}`}>
+            <span className={`mt-2 hidden text-xs font-semibold sm:block ${i === step ? "text-fg" : "text-muted"}`}>
               {i + 1}. {s}
             </span>
           </li>
@@ -182,7 +182,7 @@ export function EstimateForm({ compact = false, defaultService, defaultCity }: {
             <>
               <TextField className="sm:col-span-2" label="Property address" name="propertyAddress" required autoComplete="street-address" value={data.propertyAddress} onChange={(e) => set("propertyAddress", e.target.value)} error={err("propertyAddress")} />
               <TextField label="City" name="city" required autoComplete="address-level2" value={data.city} onChange={(e) => set("city", e.target.value)} error={err("city")} list="esi-cities" />
-              <datalist id="esi-cities"><option value="Indianapolis" /><option value="Carmel" /><option value="Fishers" /><option value="Noblesville" /></datalist>
+              <datalist id="esi-cities">{["Indianapolis", "Carmel", "Fishers", "Noblesville", "Fort Wayne", "Evansville", "South Bend", "Hammond", "Gary", "Bloomington", "Lafayette", "Muncie"].map((c) => <option key={c} value={c} />)}</datalist>
               <div className="grid grid-cols-2 gap-4">
                 <TextField label="State" name="state" required autoComplete="address-level1" maxLength={2} value={data.state} onChange={(e) => set("state", e.target.value.toUpperCase())} error={err("state")} />
                 <TextField label="ZIP code" name="zip" required autoComplete="postal-code" inputMode="numeric" value={data.zip} onChange={(e) => set("zip", e.target.value)} error={err("zip")} />
@@ -214,10 +214,10 @@ export function EstimateForm({ compact = false, defaultService, defaultCity }: {
           {step === 3 && (
             <>
               <div className="sm:col-span-2">
-                <span className="field-label">Photos and documents <span className="font-normal text-stone-dark">(optional)</span></span>
-                <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-line bg-warm px-4 py-7 text-center hover:border-gold-deep focus-within:border-gold-deep">
+                <span className="field-label">Photos and documents <span className="font-normal text-muted">(optional)</span></span>
+                <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-line bg-canvas px-4 py-7 text-center hover:border-accent-fg focus-within:border-accent-fg">
                   <span className="font-semibold">Add property photos, plans or documents</span>
-                  <span className="text-sm text-stone-dark">JPG, PNG, WEBP, HEIC or PDF. Up to {UPLOAD_LIMITS.maxFiles} files, 10 MB each.</span>
+                  <span className="text-sm text-muted">JPG, PNG, WEBP, HEIC or PDF. Up to {UPLOAD_LIMITS.maxFiles} files, 10 MB each.</span>
                   <input type="file" multiple accept={UPLOAD_LIMITS.types.join(",")} className="sr-only" onChange={(e) => { onFiles(e.target.files); e.target.value = ""; }} />
                 </label>
                 {errors.files && <p className="field-error" role="alert">{errors.files}</p>}
@@ -225,7 +225,7 @@ export function EstimateForm({ compact = false, defaultService, defaultCity }: {
                   <ul className="mt-3 divide-y divide-line border-y border-line text-sm">
                     {files.map((f, i) => (
                       <li key={`${f.name}-${i}`} className="flex items-center justify-between py-2">
-                        <span className="truncate">{f.name} <span className="text-stone-dark">({(f.size / 1024 / 1024).toFixed(1)} MB)</span></span>
+                        <span className="truncate">{f.name} <span className="text-muted">({(f.size / 1024 / 1024).toFixed(1)} MB)</span></span>
                         <button type="button" className="ml-4 text-danger underline" onClick={() => setFiles(files.filter((_, j) => j !== i))}>Remove<span className="sr-only"> {f.name}</span></button>
                       </li>
                     ))}
@@ -260,7 +260,7 @@ export function EstimateForm({ compact = false, defaultService, defaultCity }: {
           {step < steps.length - 1 ? "Continue" : submitting ? "Sending request…" : "Send estimate request"}
         </button>
       </div>
-      <p id="estimate-note" className="mt-6 text-sm text-stone-dark">
+      <p id="estimate-note" className="mt-6 text-sm text-muted">
         Free and no obligation. Estimates are prepared after we assess your project — we never quote a fixed price sight unseen.
       </p>
     </form>

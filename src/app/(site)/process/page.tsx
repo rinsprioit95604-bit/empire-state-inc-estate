@@ -24,16 +24,16 @@ export default function ProcessPage() {
     <>
       <PageHeader title="Our construction process" crumbs={[{ name: "Our Process", path: "/process" }]}
         lead="Six steps, each with a clear outcome, so you always know where your project stands and what comes next." />
-      <section className="bg-warm py-20 md:py-28">
+      <section className="bg-canvas py-20 md:py-28">
         <div className="container-x">
           <ol className="relative border-l border-line pl-10 md:pl-16">
             {processSteps.map((s) => (
               <li key={s.n} className="relative pb-16 last:pb-0">
-                <span className="absolute -left-[3.6rem] flex h-11 w-11 items-center justify-center rounded-full border border-gold bg-warm font-display text-lg text-gold-deep md:-left-[5.4rem]" aria-hidden>{s.n}</span>
+                <span className="absolute -left-[3.6rem] flex h-11 w-11 items-center justify-center rounded-full border border-gold bg-canvas font-display text-lg text-accent-fg md:-left-[5.4rem]" aria-hidden>{s.n}</span>
                 <div className="grid gap-6 md:grid-cols-12">
                   <div className="md:col-span-5">
                     <h2 className="t-h3"><span className="sr-only">Step {s.n}: </span>{s.title}</h2>
-                    <p className="mt-3 text-stone-dark">{s.body}</p>
+                    <p className="mt-3 text-muted">{s.body}</p>
                   </div>
                   <ul className="md:col-span-6 md:col-start-7">
                     {details[s.n].map((d) => <li key={d} className="border-b border-line py-3">{d}</li>)}

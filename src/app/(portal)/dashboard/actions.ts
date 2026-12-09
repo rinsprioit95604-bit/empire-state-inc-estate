@@ -8,6 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { clean, clientIp, hashIp, rateLimit } from "@/lib/server/security";
 import { MARKETING_CONSENT_TEXT } from "@/lib/validation";
 import { layout, sendEmail } from "@/lib/server/email";
+import { sendWhatsAppAlert } from "@/lib/server/whatsapp";
 
 export type FormState = { ok?: boolean; error?: string; message?: string; fieldErrors?: Record<string, string> };
 
@@ -108,6 +109,7 @@ export async function sendMessage(_: FormState, form: FormData): Promise<FormSta
   if (error) return { error: "We couldn't send your message." };
   const to = process.env.ADMIN_NOTIFY_EMAIL;
   if (to) await sendEmail(to.split(","), `Portal message from ${name}`, layout("New customer portal message", `<p style="font-size:14px"><b>${name.replace(/</g, "&lt;")}</b> (${user.email})</p><p style="white-space:pre-wrap;font-size:14px">${message.replace(/</g, "&lt;")}</p>`), user.email);
+  await sendWhatsAppAlert({ kind: "Contact message", name: `${name} (customer portal)`, phone: p?.phone ?? undefined, email: user.email!, details: `${subject ? `${subject}\n` : ""}${message}` });
   revalidatePath("/dashboard/messages");
   return { ok: true, message: "Message sent. Our team will reply by email or phone." };
 }

@@ -6,7 +6,7 @@ export const metadata = pageMetadata({ title: "Privacy Policy", description: "Ho
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" path="/privacy-policy" updated="December 9, 2026" sections={[
-      { h: "Who we are", p: ["Empire State Inc. (\"we\", \"us\") provides home construction and remodeling services in central Indiana. This policy explains how we handle personal information collected through this website and our customer portal."] },
+      { h: "Who we are", p: ["Empire State Inc. (\"we\", \"us\") provides home construction and remodeling services in Indiana. This policy explains how we handle personal information collected through this website and our customer portal."] },
       { h: "Information we collect", p: [[
         "Contact details you provide: name, email, phone number and preferred contact method.",
         "Project details: property address, property type, project description, budget range, timeline, and any photos or documents you upload.",

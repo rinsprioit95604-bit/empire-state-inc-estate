@@ -8,9 +8,9 @@ import { EstimateForm } from "@/components/forms/EstimateForm";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Home Construction & Remodeling in Indianapolis, Carmel, Fishers & Noblesville",
+  title: "Home Construction & Remodeling in Indiana",
   description:
-    "Empire State Inc. builds new homes and remodels kitchens, bathrooms, basements and whole homes across central Indiana. Request a free, no-obligation estimate.",
+    "Empire State Inc. builds new homes and remodels kitchens, bathrooms, basements and whole homes across Indiana. Request a free, no-obligation estimate.",
   path: "/",
 });
 
@@ -28,17 +28,17 @@ export default function HomePage() {
       <Suspense fallback={null}>
         <Testimonials />
       </Suspense>
-      <section id="estimate" className="bg-warm py-24 md:py-32" aria-labelledby="home-estimate-title">
+      <section id="estimate" className="bg-canvas py-24 md:py-32" aria-labelledby="home-estimate-title">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="dimension">Free estimate</p>
             <h2 id="home-estimate-title" className="t-h2 mt-5">Tell us about your project.</h2>
-            <p className="mt-5 text-stone-dark">
+            <p className="mt-5 text-muted">
               Four short steps. You&apos;ll get an inquiry ID right away, and our team will contact you to schedule a consultation.
             </p>
           </div>
           <div className="md:col-span-8">
-            <Suspense fallback={<div className="h-[32rem] rounded-sm border border-line bg-white" />}>
+            <Suspense fallback={<div className="h-[32rem] rounded-sm border border-line bg-surface" />}>
               <EstimateForm compact />
             </Suspense>
           </div>

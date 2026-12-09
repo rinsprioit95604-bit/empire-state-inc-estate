@@ -7,10 +7,10 @@ export function LegalPage({ title, path, updated, sections }: { title: string; p
   return (
     <>
       <PageHeader title={title} crumbs={[{ name: title, path }]} lead={`Last updated ${updated}`} />
-      <section className="bg-warm py-16 md:py-24">
+      <section className="bg-canvas py-16 md:py-24">
         <div className="container-x">
           <div className="mx-auto max-w-[70ch]">
-            <p className="mb-10 rounded-xs border border-dashed border-gold-deep/60 bg-paper p-4 text-sm text-stone-dark">
+            <p className="mb-10 rounded-xs border border-dashed border-accent-fg/60 bg-canvas-alt p-4 text-sm text-muted">
               Draft template prepared for Empire State Inc. It must be reviewed by a qualified attorney and completed with the
               company&apos;s legal name and contact details before launch.
             </p>
@@ -18,7 +18,7 @@ export function LegalPage({ title, path, updated, sections }: { title: string; p
               {sections.map((s) => (
                 <section key={s.h}>
                   <h2 className="t-h3">{s.h}</h2>
-                  <div className="mt-4 space-y-4 text-[1.02rem] leading-relaxed text-charcoal/85">
+                  <div className="mt-4 space-y-4 text-[1.02rem] leading-relaxed text-fg/85">
                     {s.p.map((para, i) =>
                       Array.isArray(para) ? (
                         <ul key={i} className="list-disc space-y-2 pl-6">{para.map((li) => <li key={li}>{li}</li>)}</ul>

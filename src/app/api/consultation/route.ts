@@ -6,6 +6,7 @@ import { getUser } from "@/lib/supabase/server";
 import { clean, clientIp, hashIp, MIN_FILL_MS, rateLimit, readCookie, readCookieJson, sha256, verifyCaptcha } from "@/lib/server/security";
 import { adminLeadEmail, appointmentRequestEmail, sendEmail } from "@/lib/server/email";
 import { sendMetaEvent } from "@/lib/server/meta-capi";
+import { sendWhatsAppAlert } from "@/lib/server/whatsapp";
 import { getService } from "@/content/services";
 
 const WINDOW_LABEL: Record<string, string> = { morning: "morning", midday: "midday", afternoon: "afternoon", evening: "early evening", flexible: "flexible time" };
@@ -81,6 +82,11 @@ export async function POST(req: NextRequest) {
   const adminTo = process.env.ADMIN_NOTIFY_EMAIL;
   await Promise.all([
     sendEmail(d.email, conf.subject, conf.html),
+    sendWhatsAppAlert({
+      kind: "Consultation request", reference: lead.inquiry_code, name: `${d.firstName} ${d.lastName}`, phone: d.phone, email: d.email,
+      service: svc?.name ?? d.service, city: d.city,
+      details: `Requested: ${d.requestedDate} (${WINDOW_LABEL[d.requestedWindow]}, ${d.meetingMode})${d.address ? `\nAddress: ${d.address}` : ""}${d.notes ? `\n${d.notes}` : ""}`,
+    }).then((r) => admin.from("lead_activities").insert({ lead_id: lead.id, type: "notifications_sent", details: { whatsapp: r.status } })),
     adminTo ? sendEmail(adminTo.split(","), `Consultation request: ${adm.subject.replace(/^New lead: /, "")}`, adm.html, d.email) : Promise.resolve(),
     body.adConsent === true
       ? sendMetaEvent({ eventName: "Schedule", eventId, sourceUrl: req.headers.get("referer") ?? req.url, email: d.email, phone: d.phone, firstName: d.firstName, lastName: d.lastName, city: d.city, ip, userAgent: ua, fbp })

@@ -18,7 +18,7 @@ export function layout(title: string, bodyHtml: string, footerNote = "") {
 <tr><td style="background:#171B22;padding:24px 32px"><span style="font-family:Georgia,serif;font-size:22px;color:#F8F7F4">Empire State Inc.</span><br><span style="font-size:12px;color:#C5A46D">Construction &amp; Remodeling</span></td></tr>
 <tr><td style="height:3px;background:#C5A46D"></td></tr>
 <tr><td style="padding:32px"><h1 style="font-family:Georgia,serif;font-weight:500;font-size:24px;margin:0 0 16px">${esc(title)}</h1>${bodyHtml}</td></tr>
-<tr><td style="padding:20px 32px;border-top:1px solid #D9D4CA;font-size:12px;color:#5C5C5C">${company.name} — serving Indianapolis, Carmel, Fishers &amp; Noblesville, Indiana.${
+<tr><td style="padding:20px 32px;border-top:1px solid #D9D4CA;font-size:12px;color:#5C5C5C">${company.name} — serving homeowners across Indiana, Indiana.${
     company.phone ? `<br>${esc(company.phone)}` : ""}${footerNote ? `<br><br>${footerNote}` : ""}</td></tr>
 </table></td></tr></table></body></html>`;
 }

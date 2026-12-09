@@ -10,7 +10,7 @@ export function PortalTitle({ title, lead, action }: { title: string; lead?: str
     <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <h1 className="font-display text-3xl">{title}</h1>
-        {lead && <p className="mt-2 text-stone-dark">{lead}</p>}
+        {lead && <p className="mt-2 text-muted">{lead}</p>}
       </div>
       {action}
     </div>
@@ -19,16 +19,16 @@ export function PortalTitle({ title, lead, action }: { title: string; lead?: str
 
 export function Empty({ title, body, href, cta }: { title: string; body: string; href?: string; cta?: string }) {
   return (
-    <div className="mt-8 rounded-sm border border-dashed border-line bg-white p-8">
+    <div className="mt-8 rounded-sm border border-dashed border-line bg-surface p-8">
       <h2 className="font-semibold">{title}</h2>
-      <p className="mt-2 text-stone-dark">{body}</p>
+      <p className="mt-2 text-muted">{body}</p>
       {href && cta && <Link href={href} className="btn btn-dark mt-5">{cta}</Link>}
     </div>
   );
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-sm border border-line bg-white p-6 ${className}`}>{children}</div>;
+  return <div className={`rounded-sm border border-line bg-surface p-6 ${className}`}>{children}</div>;
 }
 
 export function PortalSkeleton() {

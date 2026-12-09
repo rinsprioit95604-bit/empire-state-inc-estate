@@ -40,7 +40,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </PageHeader>
 
-      <section className="bg-warm py-20 md:py-28">
+      <section className="bg-canvas py-20 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="t-lead prose-measure">{s.intro}</p>
@@ -58,16 +58,16 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               {s.planning.map((p) => (
                 <div key={p.title}>
                   <h3 className="font-sans text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-stone-dark">{p.body}</p>
+                  <p className="mt-2 text-muted">{p.body}</p>
                 </div>
               ))}
             </div>
           </div>
           <aside className="lg:col-span-4 lg:col-start-9">
-            <div className="rounded-sm border border-line bg-paper p-8">
-              <ServiceGlyph visual={s.visual} className="h-24 w-36 text-gold-deep" />
+            <div className="rounded-sm border border-line bg-canvas-alt p-8">
+              <ServiceGlyph visual={s.visual} className="h-24 w-36 text-accent-fg" />
               <h2 className="mt-6 font-display text-2xl">Start with a free estimate</h2>
-              <p className="mt-3 text-stone-dark">Share a few details and photos. We&apos;ll follow up to schedule a consultation — no obligation.</p>
+              <p className="mt-3 text-muted">Share a few details and photos. We&apos;ll follow up to schedule a consultation — no obligation.</p>
               <Link href={`/estimate?service=${s.slug}`} className="btn btn-dark mt-6 w-full">Request estimate</Link>
             </div>
             <div className="mt-10">
@@ -86,22 +86,22 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="bg-canvas-alt py-20 md:py-28">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <h2 className="t-h2 md:col-span-4">{s.name} questions</h2>
           <div className="md:col-span-8"><Faq items={s.faqs.map((f) => ({ q: f.q, a: f.a }))} /></div>
         </div>
       </section>
 
-      <section className="bg-warm py-20">
+      <section className="bg-canvas py-20">
         <div className="container-x">
           <h2 className="t-h3">Related services</h2>
           <ul className="mt-6 grid gap-6 sm:grid-cols-3">
             {related.map((r) => (
               <li key={r.slug}>
                 <Link href={`/services/${r.slug}`} className="group flex items-center gap-4 border-b border-line py-4">
-                  <ServiceGlyph visual={r.visual} className="h-8 w-12 text-gold-deep" />
-                  <span className="font-semibold group-hover:text-gold-deep">{r.name}</span>
+                  <ServiceGlyph visual={r.visual} className="h-8 w-12 text-accent-fg" />
+                  <span className="font-semibold group-hover:text-accent-fg">{r.name}</span>
                 </Link>
               </li>
             ))}

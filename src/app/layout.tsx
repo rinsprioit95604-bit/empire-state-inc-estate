@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { company } from "@/content/company";
 import { publicEnv } from "@/lib/env";
+import { themeInitScript } from "@/components/ui/ThemeToggle";
 
 const playfair = localFont({
   src: [
@@ -33,14 +34,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101319",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#101319" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={`${playfair.variable} ${manrope.variable}`}>
+    <html lang="en-US" className={`${playfair.variable} ${manrope.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

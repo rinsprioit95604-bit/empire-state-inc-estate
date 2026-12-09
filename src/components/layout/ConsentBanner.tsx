@@ -34,9 +34,9 @@ export function ConsentBanner() {
 
   return (
     <div role="dialog" aria-modal="false" aria-labelledby="consent-title"
-      className="fixed inset-x-3 bottom-3 z-[60] md:left-auto md:right-6 md:bottom-6 md:max-w-md bg-charcoal text-warm border border-line-dark rounded-sm p-5 shadow-2xl">
+      className="fixed inset-x-3 bottom-3 z-[60] md:left-auto md:right-6 md:bottom-6 md:max-w-md band-dark bg-canvas-alt text-fg border border-line rounded-sm p-5 shadow-2xl">
       <h2 id="consent-title" className="font-sans text-base font-semibold">Your cookie choices</h2>
-      <p className="mt-2 text-sm text-warm/75">
+      <p className="mt-2 text-sm text-fg/75">
         We use essential cookies to run this site. With your permission, we&apos;d also use analytics and advertising
         cookies to understand visits and measure our ads. See our <Link href="/cookie-policy" className="underline">Cookie Policy</Link>.
       </p>

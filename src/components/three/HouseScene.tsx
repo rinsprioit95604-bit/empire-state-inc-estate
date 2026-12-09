@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { HouseModel, type Progress } from "./HouseModel";
+import { HouseModel, type Night, type Progress } from "./HouseModel";
 
 type Mode = "hero" | "scroll";
 
@@ -45,11 +45,70 @@ function HeroIntro({ progressRef }: { progressRef: Progress }) {
   return null;
 }
 
+const DAY = { sky: new THREE.Color("#e4edf7"), ground: new THREE.Color("#7c8a62"), sun: new THREE.Color("#fff3df"), fog: new THREE.Color("#e6ebf0") };
+const DUSK = { sky: new THREE.Color("#b9c8e0"), ground: new THREE.Color("#2a3322"), sun: new THREE.Color("#ffd2a1"), fog: new THREE.Color("#1a2130") };
+
+/** Cross-fades lighting between daytime (light theme) and dusk (dark theme). */
+function ThemeLights({ nightRef, targetRef }: { nightRef: Night; targetRef: React.MutableRefObject<number> }) {
+  const hemi = useRef<THREE.HemisphereLight>(null);
+  const sun = useRef<THREE.DirectionalLight>(null);
+  useFrame((state, dt) => {
+    nightRef.current += (targetRef.current - nightRef.current) * Math.min(1, dt * 2.5);
+    const n = nightRef.current;
+    if (hemi.current) {
+      hemi.current.color.lerpColors(DAY.sky, DUSK.sky, n);
+      hemi.current.groundColor.lerpColors(DAY.ground, DUSK.ground, n);
+      hemi.current.intensity = 1.7 - 0.6 * n;
+    }
+    if (sun.current) {
+      sun.current.color.lerpColors(DAY.sun, DUSK.sun, n);
+      sun.current.intensity = 3.1 - 0.7 * n;
+      sun.current.position.set(-14 + 4 * (1 - n), 16 + 8 * (1 - n), 10);
+    }
+    const fog = state.scene.fog;
+    if (fog instanceof THREE.Fog) {
+      fog.color.lerpColors(DAY.fog, DUSK.fog, n);
+      fog.far = 120 + 60 * (1 - n);
+    }
+  });
+  return (
+    <>
+      <hemisphereLight ref={hemi} args={["#b9c8e0", "#2a3322", 1.1]} />
+      <directionalLight
+        ref={sun}
+        position={[-14, 16, 10]}
+        intensity={2.4}
+        color="#ffd2a1"
+        castShadow
+        shadow-mapSize={[1536, 1536]}
+        shadow-camera-left={-20}
+        shadow-camera-right={20}
+        shadow-camera-top={20}
+        shadow-camera-bottom={-20}
+        shadow-bias={-0.0005}
+      />
+    </>
+  );
+}
+
 export default function HouseScene({ mode = "hero", progressRef: external }: { mode?: Mode; progressRef?: Progress }) {
   const internal = useRef(0);
   const progressRef = external ?? internal;
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  // Scroll mode sits on the navy blueprint panel, so it always uses dusk lighting.
+  const nightTarget = useRef(mode === "scroll" ? 1 : 0);
+  const nightRef = useRef(mode === "scroll" ? 1 : 0);
+
+  useEffect(() => {
+    if (mode === "scroll") return;
+    const isDark = document.documentElement.classList.contains("dark");
+    nightTarget.current = isDark ? 1 : 0;
+    nightRef.current = nightTarget.current;
+    const onTheme = (e: Event) => { nightTarget.current = (e as CustomEvent).detail.dark ? 1 : 0; };
+    window.addEventListener("esi:theme", onTheme);
+    return () => window.removeEventListener("esi:theme", onTheme);
+  }, [mode]);
 
   useEffect(() => {
     const el = wrap.current;
@@ -73,21 +132,9 @@ export default function HouseScene({ mode = "hero", progressRef: external }: { m
         }}
       >
         <fog attach="fog" args={["#1a2130", 55, 120]} />
-        <hemisphereLight args={["#b9c8e0", "#2a3322", 1.1]} />
-        <directionalLight
-          position={[-14, 16, 10]}
-          intensity={2.4}
-          color="#ffd2a1"
-          castShadow
-          shadow-mapSize={[1536, 1536]}
-          shadow-camera-left={-20}
-          shadow-camera-right={20}
-          shadow-camera-top={20}
-          shadow-camera-bottom={-20}
-          shadow-bias={-0.0005}
-        />
+        <ThemeLights nightRef={nightRef} targetRef={nightTarget} />
         <ambientLight intensity={0.25} />
-        <HouseModel progressRef={progressRef} />
+        <HouseModel progressRef={progressRef} nightRef={nightRef} />
         {mode === "hero" && <HeroIntro progressRef={progressRef} />}
         <CameraRig mode={mode} progressRef={progressRef} />
       </Canvas>

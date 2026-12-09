@@ -1,6 +1,7 @@
 /**
  * Empire State Inc. mark: a gable roofline drawn as a single drafting stroke over three
- * stacked beams (which also read as an "E"). Works at favicon size because it is pure geometry.
+ * stacked beams (which also read as an "E"). Pure geometry, so it works at favicon size.
+ * Colors follow the active theme (text-fg / accent), so it reads on light and dark backgrounds.
  */
 export function LogoMark({ className = "h-9 w-9", title }: { className?: string; title?: string }) {
   return (
@@ -14,17 +15,14 @@ export function LogoMark({ className = "h-9 w-9", title }: { className?: string;
   );
 }
 
-export function Logo({ variant = "light", compact = false }: { variant?: "light" | "dark"; compact?: boolean }) {
-  const text = variant === "light" ? "text-warm" : "text-charcoal";
+export function Logo({ compact = false }: { variant?: "light" | "dark"; compact?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${text}`}>
+    <span className="inline-flex items-center gap-2.5 text-fg">
       <LogoMark className="h-9 w-9 shrink-0" />
       {!compact && (
         <span className="leading-none">
           <span className="block font-display text-[1.28rem] font-semibold tracking-[-0.01em]">Empire State Inc.</span>
-          <span className={`mt-1 block text-[0.7rem] font-semibold tracking-[0.06em] ${variant === "light" ? "text-gold" : "text-gold-deep"}`}>
-            Construction &amp; Remodeling
-          </span>
+          <span className="mt-1 block text-[0.7rem] font-semibold tracking-[0.06em] text-accent-fg">Construction &amp; Remodeling</span>
         </span>
       )}
     </span>

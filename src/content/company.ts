@@ -10,7 +10,7 @@ export const company = {
   legalName: null as string | null,
   tagline: "Building Your Dream Home. Creating Your Future.",
   description:
-    "Full-service home construction, remodeling and renovation for homeowners in Indianapolis, Carmel, Fishers and Noblesville, Indiana.",
+    "Full-service home construction, remodeling and renovation for homeowners in communities across Indiana.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   // Contact — provided by Empire State Inc. on 2026-12-09
@@ -49,7 +49,7 @@ export const company = {
     googleBusinessProfile: null as string | null,
   },
 
-  serviceArea: ["Indianapolis", "Carmel", "Fishers", "Noblesville"],
+  serviceArea: ["Indianapolis", "Carmel", "Fishers", "Noblesville", "Fort Wayne", "Evansville", "South Bend", "Hammond", "Gary", "Bloomington", "Lafayette", "Muncie"],
   state: "Indiana",
   stateCode: "IN",
 } as const;

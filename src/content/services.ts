@@ -42,7 +42,7 @@ export const services: Service[] = [
     ],
     visual: "house",
     seoTitle: "New Home Construction in Central Indiana | Empire State Inc.",
-    seoDescription: "Custom new home construction in Indianapolis, Carmel, Fishers and Noblesville. Clear budgets, managed schedules, one accountable team.",
+    seoDescription: "Custom new home construction across Indiana. Clear budgets, managed schedules, one accountable team.",
   },
   {
     slug: "general-home-construction",
@@ -67,7 +67,7 @@ export const services: Service[] = [
     ],
     visual: "tools",
     seoTitle: "General Contractor for Home Construction | Empire State Inc.",
-    seoDescription: "Residential general contracting in central Indiana: structural work, rebuilds and multi-trade projects managed by one accountable team.",
+    seoDescription: "Residential general contracting in Indiana: structural work, rebuilds and multi-trade projects managed by one accountable team.",
   },
   {
     slug: "whole-home-remodeling",
@@ -92,7 +92,7 @@ export const services: Service[] = [
     ],
     visual: "interior",
     seoTitle: "Whole Home Remodeling in Indianapolis & Hamilton County",
-    seoDescription: "Whole-home remodeling for central Indiana homeowners. Layout changes, system updates and unified finishes in one managed project.",
+    seoDescription: "Whole-home remodeling for Indiana homeowners. Layout changes, system updates and unified finishes in one managed project.",
   },
   {
     slug: "kitchen-remodeling",
@@ -118,7 +118,7 @@ export const services: Service[] = [
     ],
     visual: "kitchen",
     seoTitle: "Kitchen Remodeling in Central Indiana | Empire State Inc.",
-    seoDescription: "Kitchen remodeling in Indianapolis, Carmel, Fishers and Noblesville: cabinetry, counters, layout changes and lighting, fully managed.",
+    seoDescription: "Kitchen remodeling across Indiana: cabinetry, counters, layout changes and lighting, fully managed.",
   },
   {
     slug: "bathroom-remodeling",
@@ -151,7 +151,7 @@ export const services: Service[] = [
     name: "Basement Finishing",
     short: "Turn unused basement space into living rooms, guest suites, offices or entertainment areas.",
     intro:
-      "Many central Indiana homes have basements with real potential. A good finish starts with moisture management, egress and insulation — then adds the rooms you want.",
+      "Many Indiana homes have basements with real potential. A good finish starts with moisture management, egress and insulation — then adds the rooms you want.",
     includes: [
       "Moisture assessment before framing",
       "Insulated framing and drywall",
@@ -170,7 +170,7 @@ export const services: Service[] = [
     ],
     visual: "basement",
     seoTitle: "Basement Finishing in Indianapolis & Hamilton County",
-    seoDescription: "Basement finishing in central Indiana with moisture management, egress, bathrooms and living space planned the right way.",
+    seoDescription: "Basement finishing in Indiana with moisture management, egress, bathrooms and living space planned the right way.",
   },
   {
     slug: "home-additions",
@@ -195,7 +195,7 @@ export const services: Service[] = [
     ],
     visual: "addition",
     seoTitle: "Home Additions in Central Indiana | Empire State Inc.",
-    seoDescription: "Room additions, sunrooms and second stories in Indianapolis, Carmel, Fishers and Noblesville, designed to match your home.",
+    seoDescription: "Room additions, sunrooms and second stories across Indiana, designed to match your home.",
   },
   {
     slug: "roofing-services",
@@ -220,7 +220,7 @@ export const services: Service[] = [
     ],
     visual: "roof",
     seoTitle: "Roofing Services in Central Indiana | Empire State Inc.",
-    seoDescription: "Roof replacement, repair and inspections for homes in Indianapolis, Carmel, Fishers and Noblesville.",
+    seoDescription: "Roof replacement, repair and inspections for homes across Indiana.",
   },
   {
     slug: "flooring-installation",
@@ -245,7 +245,7 @@ export const services: Service[] = [
     ],
     visual: "floor",
     seoTitle: "Flooring Installation in Central Indiana | Empire State Inc.",
-    seoDescription: "Hardwood, LVP and tile flooring installation with proper subfloor preparation for central Indiana homes.",
+    seoDescription: "Hardwood, LVP and tile flooring installation with proper subfloor preparation for Indiana homes.",
   },
   {
     slug: "interior-renovation",
@@ -295,7 +295,7 @@ export const services: Service[] = [
     ],
     visual: "exterior",
     seoTitle: "Exterior Renovation & Siding in Central Indiana",
-    seoDescription: "Siding, trim, porches and exterior renovation for homes in Indianapolis, Carmel, Fishers and Noblesville.",
+    seoDescription: "Siding, trim, porches and exterior renovation for homes across Indiana.",
   },
   {
     slug: "deck-and-patio-construction",
@@ -320,7 +320,7 @@ export const services: Service[] = [
     ],
     visual: "deck",
     seoTitle: "Deck & Patio Construction in Central Indiana",
-    seoDescription: "Custom decks, covered patios and outdoor living spaces in Indianapolis, Carmel, Fishers and Noblesville.",
+    seoDescription: "Custom decks, covered patios and outdoor living spaces across Indiana.",
   },
   {
     slug: "painting-services",
@@ -341,7 +341,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "Do you paint cabinets?", a: "Yes. Proper cleaning, deglossing and primer are key to a durable cabinet finish." },
-      { q: "When is the best time for exterior painting?", a: "Late spring through early fall usually offers the right temperatures and humidity in central Indiana." },
+      { q: "When is the best time for exterior painting?", a: "Late spring through early fall usually offers the right temperatures and humidity in Indiana." },
     ],
     visual: "paint",
     seoTitle: "Interior & Exterior Painting in Central Indiana",
@@ -370,7 +370,7 @@ export const services: Service[] = [
     ],
     visual: "window",
     seoTitle: "Window & Door Installation in Central Indiana",
-    seoDescription: "Window, entry door and patio door installation with proper flashing for homes in Indianapolis, Carmel, Fishers and Noblesville.",
+    seoDescription: "Window, entry door and patio door installation with proper flashing for homes across Indiana.",
   },
   {
     slug: "custom-home-improvement",
@@ -395,7 +395,7 @@ export const services: Service[] = [
     ],
     visual: "tools",
     seoTitle: "Custom Home Improvement Projects | Empire State Inc.",
-    seoDescription: "Mudrooms, laundry rooms, home offices, garages and accessibility upgrades for central Indiana homes.",
+    seoDescription: "Mudrooms, laundry rooms, home offices, garages and accessibility upgrades for Indiana homes.",
   },
 ];
 

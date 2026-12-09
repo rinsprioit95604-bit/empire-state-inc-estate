@@ -24,7 +24,7 @@ export function PortalNav() {
           return (
             <li key={i.href} className="shrink-0">
               <Link href={i.href} aria-current={active ? "page" : undefined}
-                className={`block rounded-xs border-l-2 px-3 py-2 text-[0.95rem] ${active ? "border-gold bg-white font-semibold" : "border-transparent text-stone-dark hover:bg-white/60 hover:text-charcoal"}`}>
+                className={`block rounded-xs border-l-2 px-3 py-2 text-[0.95rem] ${active ? "border-gold bg-surface font-semibold" : "border-transparent text-muted hover:bg-surface/60 hover:text-fg"}`}>
                 {i.label}
               </Link>
             </li>

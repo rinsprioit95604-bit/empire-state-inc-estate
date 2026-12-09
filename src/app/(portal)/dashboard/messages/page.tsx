@@ -22,13 +22,13 @@ async function Messages() {
             <ul className="mt-4 divide-y divide-line">
               {data.map((m) => (
                 <li key={m.id} className="py-3">
-                  <div className="flex justify-between gap-4"><span className="font-semibold">{m.subject ?? "Message"}</span><span className="text-xs capitalize text-stone-dark">{m.status === "new" ? "Sent" : m.status}</span></div>
-                  <p className="mt-1 line-clamp-2 text-sm text-stone-dark">{m.message}</p>
-                  <p className="mt-1 text-xs text-stone-dark">{fmtDate(m.created_at)}</p>
+                  <div className="flex justify-between gap-4"><span className="font-semibold">{m.subject ?? "Message"}</span><span className="text-xs capitalize text-muted">{m.status === "new" ? "Sent" : m.status}</span></div>
+                  <p className="mt-1 line-clamp-2 text-sm text-muted">{m.message}</p>
+                  <p className="mt-1 text-xs text-muted">{fmtDate(m.created_at)}</p>
                 </li>
               ))}
             </ul>
-          ) : <p className="mt-4 text-stone-dark">No messages yet.</p>}
+          ) : <p className="mt-4 text-muted">No messages yet.</p>}
         </Card>
       </div>
     </div>

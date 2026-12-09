@@ -40,7 +40,7 @@ export function organizationSchema() {
     url: abs("/"),
     logo: abs("/icon.svg"),
     description: company.description,
-    areaServed: company.serviceArea.map((c) => ({ "@type": "City", name: `${c}, ${company.stateCode}` })),
+    areaServed: { "@type": "State", name: "Indiana", containedInPlace: { "@type": "Country", name: "United States" } },
   };
   if (company.phoneE164) data.telephone = company.phoneE164;
   if (company.email) data.email = company.email;

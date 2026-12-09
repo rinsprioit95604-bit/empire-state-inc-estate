@@ -23,7 +23,7 @@ export default function FaqPage() {
     <>
       <PageHeader title="Frequently asked questions" crumbs={[{ name: "FAQ", path: "/faq" }]}
         lead="Can't find your answer? Ask us directly — we're happy to help." />
-      <section className="bg-warm py-20 md:py-28">
+      <section className="bg-canvas py-20 md:py-28">
         <div className="container-x space-y-20">
           <div className="grid gap-10 md:grid-cols-12">
             <h2 className="t-h3 md:col-span-4">Working with us</h2>
@@ -37,7 +37,7 @@ export default function FaqPage() {
               </div>
             </div>
           ))}
-          <p className="text-stone-dark">Still have a question? <Link href="/contact" className="link-draft font-semibold text-charcoal">Contact our team</Link>.</p>
+          <p className="text-muted">Still have a question? <Link href="/contact" className="link-draft font-semibold text-fg">Contact our team</Link>.</p>
         </div>
       </section>
       <FinalCta />

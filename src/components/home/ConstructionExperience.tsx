@@ -55,11 +55,11 @@ export function ConstructionExperience() {
   }, []);
 
   return (
-    <section ref={section} className="on-dark relative h-[280vh] bg-ink text-warm" aria-labelledby="experience-title">
+    <section ref={section} className="relative h-[280vh] bg-canvas text-fg" aria-labelledby="experience-title">
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden md:flex-row">
-        <div className="blueprint-grid relative order-2 h-[55svh] md:order-1 md:h-full md:w-[62%]">
+        <div className="blueprint-grid band-dark relative order-2 h-[55svh] md:order-1 md:h-full md:w-[62%]">
           {allow3d && mount3d ? <HouseScene mode="scroll" progressRef={progressRef} /> : <HouseStill className="absolute inset-0 h-full w-full opacity-90" />}
-          <div className="absolute bottom-4 left-4 text-xs text-warm/50">Interactive rendering for illustration</div>
+          <div className="absolute bottom-4 left-4 text-xs text-fg/50">Interactive rendering for illustration</div>
         </div>
         <div className="order-1 flex flex-1 flex-col justify-center px-6 pt-24 pb-6 md:order-2 md:px-12 md:pt-0">
           <p className="dimension">From plan to finished home</p>
@@ -67,10 +67,10 @@ export function ConstructionExperience() {
           <ol className="mt-8 space-y-6" aria-label="Construction stages">
             {stages.map((s, i) => (
               <li key={s.title} aria-current={stage === i ? "step" : undefined}
-                className={`relative border-l pl-5 transition-colors duration-500 ${stage === i ? "border-gold" : "border-line-dark"}`}>
-                <span className={`block text-sm font-semibold ${stage === i ? "text-gold" : "text-warm/45"}`}>Stage {i + 1}</span>
-                <span className={`mt-1 block font-display text-xl ${stage === i ? "text-warm" : "text-warm/55"}`}>{s.title}</span>
-                <p className={`mt-1 max-w-sm text-[0.95rem] transition-opacity duration-500 ${stage === i ? "opacity-100 text-warm/75" : "opacity-50 text-warm/50"}`}>{s.body}</p>
+                className={`relative border-l pl-5 transition-colors duration-500 ${stage === i ? "border-gold" : "border-line"}`}>
+                <span className={`block text-sm font-semibold ${stage === i ? "text-accent-fg" : "text-fg/45"}`}>Stage {i + 1}</span>
+                <span className={`mt-1 block font-display text-xl ${stage === i ? "text-fg" : "text-fg/55"}`}>{s.title}</span>
+                <p className={`mt-1 max-w-sm text-[0.95rem] transition-opacity duration-500 ${stage === i ? "opacity-100 text-fg/75" : "opacity-50 text-fg/50"}`}>{s.body}</p>
               </li>
             ))}
           </ol>

@@ -1,21 +1,53 @@
 @import "tailwindcss";
 
 /* ───────────────────────── Empire State Inc. design tokens ─────────────────────────
-   Palette from the brand brief. Champagne gold is an accent for lines, focus and the single
-   primary action — never large fills. Corners are deliberately tight (architectural precision). */
+   Brand palette: charcoal / warm white / champagne gold. Colors are THEMABLE CSS variables:
+   light is the default, `html.dark` switches the whole site, and `.band-dark` (footer, blueprint
+   sections) is always dark for contrast. Use semantic utilities (bg-canvas, text-fg, text-muted,
+   border-line, text-accent-fg) — never raw hex — so both themes stay correct. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-canvas: #f8f7f4;      /* page background (warm white) */
+  --c-canvas-alt: #efece6;  /* alternate band */
+  --c-surface: #ffffff;     /* cards, forms */
+  --c-fg: #171b22;          /* text (deep charcoal) */
+  --c-muted: #5c5c5c;       /* secondary text, AA on canvas */
+  --c-line: #d9d4ca;
+  --c-accent-fg: #8a6d3b;   /* gold for text/lines on light (AA) */
+  --sky-top: #bcd0e4; --sky-bottom: #f1ede6; --ground: #7d9a63; --glow: 0.25; --window: #a9bccf;
+  color-scheme: light;
+}
+.dark, .band-dark, .blueprint-grid {
+  --c-canvas: #101319;
+  --c-canvas-alt: #171b22;
+  --c-surface: #1c212a;
+  --c-fg: #efede8;
+  --c-muted: #a7a7a7;
+  --c-line: #2c323c;
+  --c-accent-fg: #c5a46d;
+  --sky-top: #141a24; --sky-bottom: #2a2f3a; --ground: #1f281b; --glow: 0.85; --window: #ffcf8a;
+  color-scheme: dark;
+}
+.band-dark, .blueprint-grid { color: var(--c-fg); }
+
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-canvas-alt: var(--c-canvas-alt);
+  --color-surface: var(--c-surface);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent-fg: var(--c-accent-fg);
+}
+
 @theme {
-  --color-charcoal: #171b22;
-  --color-ink: #101319;
-  --color-warm: #f8f7f4;
-  --color-paper: #efece6;
   --color-gold: #c5a46d;
-  --color-gold-deep: #8a6d3b; /* gold for text on light backgrounds (AA contrast) */
+  --color-night: #101319;   /* static: image overlays, blueprint */
+  --color-snow: #f8f7f4;    /* static: text on images */
   --color-stone: #777777;
-  --color-stone-dark: #5c5c5c; /* body-copy grey on warm white (AA) */
-  --color-line: #d9d4ca;
-  --color-line-dark: #2a303a;
-  --color-success: #2f6b4f;
-  --color-danger: #a23b2a;
+  --color-success: #2f7a56;
+  --color-danger: #b0412e;
 
   --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -33,8 +65,9 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    background: var(--color-warm);
-    color: var(--color-charcoal);
+    background: var(--c-canvas);
+    color: var(--c-fg);
+    transition: background-color .35s var(--ease-architect), color .35s;
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -48,7 +81,7 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  ::selection { background: var(--color-gold); color: var(--color-night); }
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 3px;
@@ -79,14 +112,14 @@
     cursor: pointer;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-gold { background: var(--color-gold); color: var(--color-ink); }
+  .btn-gold { background: var(--color-gold); color: var(--color-night); }
   .btn-gold:hover { background: #d4b682; }
-  .btn-dark { background: var(--color-charcoal); color: var(--color-warm); }
-  .btn-dark:hover { background: #262c36; }
-  .btn-outline-light { border: 1px solid rgb(248 247 244 / .45); color: var(--color-warm); }
-  .btn-outline-light:hover { border-color: var(--color-warm); background: rgb(248 247 244 / .06); }
-  .btn-outline { border: 1px solid var(--color-charcoal); color: var(--color-charcoal); }
-  .btn-outline:hover { background: var(--color-charcoal); color: var(--color-warm); }
+  .btn-dark { background: var(--c-fg); color: var(--c-canvas); }
+  .btn-dark:hover { opacity: .88; }
+  .btn-outline-light { border: 1px solid color-mix(in oklab, var(--c-fg) 38%, transparent); color: var(--c-fg); }
+  .btn-outline-light:hover { border-color: var(--c-fg); background: color-mix(in oklab, var(--c-fg) 6%, transparent); }
+  .btn-outline { border: 1px solid var(--c-fg); color: var(--c-fg); }
+  .btn-outline:hover { background: var(--c-fg); color: var(--c-canvas); }
   .btn[disabled] { opacity: .55; cursor: not-allowed; }
 
   /* Text link with drafting underline */
@@ -99,14 +132,13 @@
 
   /* Dimension line: the brand's signature structural device (used to mark section extents). */
   .dimension {
-    display: flex; align-items: center; gap: .75rem; color: var(--color-gold-deep);
+    display: flex; align-items: center; gap: .75rem; color: var(--c-accent-fg);
     font-size: .82rem; font-weight: 600; letter-spacing: .02em;
   }
   .dimension::before, .dimension::after {
     content: ""; height: 1px; background: currentColor; opacity: .55; flex: 0 0 2.25rem;
   }
   .dimension::after { flex: 1 1 auto; }
-  .on-dark .dimension { color: var(--color-gold); }
 
   /* Blueprint grid (used only in the construction-experience section and auth pages). */
   .blueprint-grid {
@@ -123,15 +155,15 @@
   .field-label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .4rem; }
   .field {
     width: 100%; min-height: 3rem; padding: .7rem .9rem; border-radius: var(--radius-xs);
-    background: #fff; border: 1px solid var(--color-line); color: var(--color-charcoal);
+    background: var(--c-surface); border: 1px solid var(--c-line); color: var(--c-fg);
     transition: border-color .15s, box-shadow .15s;
   }
-  .field:hover { border-color: #bdb6a8; }
-  .field:focus { outline: none; border-color: var(--color-gold-deep); box-shadow: 0 0 0 3px rgb(197 164 109 / .3); }
+  .field:hover { border-color: color-mix(in oklab, var(--c-fg) 30%, var(--c-line)); }
+  .field:focus { outline: none; border-color: var(--c-accent-fg); box-shadow: 0 0 0 3px rgb(197 164 109 / .3); }
   .field[aria-invalid="true"] { border-color: var(--color-danger); }
   textarea.field { min-height: 8rem; resize: vertical; }
   .field-error { color: var(--color-danger); font-size: .86rem; margin-top: .35rem; }
-  .field-hint { color: var(--color-stone-dark); font-size: .86rem; margin-top: .35rem; }
+  .field-hint { color: var(--c-muted); font-size: .86rem; margin-top: .35rem; }
 
   .demo-badge {
     display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .55rem;
@@ -146,3 +178,25 @@
     transition-duration: .001ms !important; scroll-behavior: auto !important;
   }
 }
+
+/* Hero sky: daytime in light mode, dusk in dark mode */
+.hero-sky { background: radial-gradient(120% 85% at 72% 25%, var(--sky-top) 0%, var(--sky-bottom) 70%, var(--c-canvas) 100%); }
+.dark .hero-sky { background: radial-gradient(120% 80% at 75% 30%, #2b3546 0%, #161c27 55%, #101319 100%); }
+
+/* Smooth color cross-fade only while the theme is switching (not on every hover). */
+.theme-switching *, .theme-switching *::before, .theme-switching *::after {
+  transition: background-color .4s var(--ease-architect), border-color .4s, color .4s, fill .4s !important;
+}
+
+/* Sparks that ride the before/after scan line while it sweeps */
+.esi-sparks {
+  background-image:
+    radial-gradient(circle, rgba(255,226,170,.95) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(197,164,109,.9) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255,240,210,.8) 0 .8px, transparent 1.5px);
+  background-size: 14px 38px, 18px 52px, 10px 30px;
+  background-position: 0 0, 6px 10px, 3px 20px;
+  animation: esi-sparks .9s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(197,164,109,.8));
+}
+@keyframes esi-sparks { to { background-position: 0 -38px, 6px -42px, 3px -10px; } }

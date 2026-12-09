@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getUser } from "@/lib/supabase/server";
 import { clean, clientIp, hashIp, MIN_FILL_MS, rateLimit, verifyCaptcha } from "@/lib/server/security";
 import { contactAckEmail, layout, sendEmail } from "@/lib/server/email";
+import { sendWhatsAppAlert } from "@/lib/server/whatsapp";
 
 export async function POST(req: NextRequest) {
   const admin = createAdminClient();
@@ -40,6 +41,7 @@ export async function POST(req: NextRequest) {
   const adminTo = process.env.ADMIN_NOTIFY_EMAIL;
   await Promise.all([
     sendEmail(d.email, ack.subject, ack.html),
+    sendWhatsAppAlert({ kind: "Contact message", name: d.name, phone: d.phone || undefined, email: d.email, details: `${d.subject ? `${d.subject}\n` : ""}${d.message}` }),
     adminTo
       ? sendEmail(adminTo.split(","), `New contact message: ${d.subject || d.name}`,
           layout("New contact message", `<p style="font-size:14px"><b>${clean(d.name).replace(/</g, "&lt;")}</b> (${d.email}${d.phone ? `, ${d.phone}` : ""})</p><p style="white-space:pre-wrap;font-size:14px">${clean(d.message).replace(/</g, "&lt;")}</p>`), d.email)

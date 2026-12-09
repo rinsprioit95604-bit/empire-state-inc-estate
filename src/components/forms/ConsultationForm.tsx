@@ -58,17 +58,17 @@ export function ConsultationForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-sm border border-line bg-white p-8" role="status">
+      <div className="rounded-sm border border-line bg-surface p-8" role="status">
         <h2 className="font-display text-2xl">Consultation requested.</h2>
-        {ref && ref !== "ESI-RECEIVED" && <p className="mt-3">Reference: <b className="text-gold-deep">{ref}</b></p>}
-        <p className="mt-3 text-stone-dark">This is a request, not a confirmed booking. We&apos;ll contact you to confirm a time that works.</p>
+        {ref && ref !== "ESI-RECEIVED" && <p className="mt-3">Reference: <b className="text-accent-fg">{ref}</b></p>}
+        <p className="mt-3 text-muted">This is a request, not a confirmed booking. We&apos;ll contact you to confirm a time that works.</p>
         <Link href="/register" className="btn btn-gold mt-6">Create an account to track it</Link>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} noValidate className="relative grid gap-5 rounded-sm border border-line bg-white p-6 sm:grid-cols-2 md:p-8">
+    <form onSubmit={submit} noValidate className="relative grid gap-5 rounded-sm border border-line bg-surface p-6 sm:grid-cols-2 md:p-8">
       <Honeypot />
       <TextField label="First name" name="firstName" required autoComplete="given-name" value={v.firstName} onChange={(e) => set("firstName", e.target.value)} error={errors.firstName} />
       <TextField label="Last name" name="lastName" required autoComplete="family-name" value={v.lastName} onChange={(e) => set("lastName", e.target.value)} error={errors.lastName} />
@@ -76,7 +76,7 @@ export function ConsultationForm() {
       <TextField label="Phone" name="phone" type="tel" required autoComplete="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} error={errors.phone} />
       <SelectField className="sm:col-span-2" label="Project type" name="service" required options={services.map((s) => ({ value: s.slug, label: s.name }))} value={v.service} onChange={(e) => set("service", e.target.value)} error={errors.service} />
       <TextField label="City" name="city" required list="esi-cities-c" value={v.city} onChange={(e) => set("city", e.target.value)} error={errors.city} />
-      <datalist id="esi-cities-c"><option value="Indianapolis" /><option value="Carmel" /><option value="Fishers" /><option value="Noblesville" /></datalist>
+      <datalist id="esi-cities-c">{["Indianapolis", "Carmel", "Fishers", "Noblesville", "Fort Wayne", "Evansville", "South Bend", "Hammond", "Gary", "Bloomington", "Lafayette", "Muncie"].map((c) => <option key={c} value={c} />)}</datalist>
       <TextField label="Street address (optional)" name="address" autoComplete="street-address" value={v.address} onChange={(e) => set("address", e.target.value)} />
       <TextField label="Preferred date" name="requestedDate" type="date" required min={minDate || undefined} value={v.requestedDate} onChange={(e) => set("requestedDate", e.target.value)} error={errors.requestedDate} />
       <SelectField label="Preferred time" name="requestedWindow" required options={windows} value={v.requestedWindow} onChange={(e) => set("requestedWindow", e.target.value)} placeholder="Choose a time" />

@@ -22,10 +22,10 @@ async function Appointments() {
       {!data?.length ? (
         <Empty title="No appointments" body="Request a consultation and we'll confirm a time with you." href="/consultation" cta="Request a consultation" />
       ) : (
-        <div className="mt-8 overflow-x-auto rounded-sm border border-line bg-white">
+        <div className="mt-8 overflow-x-auto rounded-sm border border-line bg-surface">
           <table className="w-full min-w-[40rem] text-left text-sm">
             <caption className="sr-only">Your appointments</caption>
-            <thead className="border-b border-line bg-paper text-stone-dark">
+            <thead className="border-b border-line bg-canvas-alt text-muted">
               <tr><th scope="col" className="p-4 font-semibold">Type</th><th scope="col" className="p-4 font-semibold">When</th><th scope="col" className="p-4 font-semibold">Where</th><th scope="col" className="p-4 font-semibold">Status</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -35,7 +35,7 @@ async function Appointments() {
                   <td className="p-4">
                     {a.scheduled_start
                       ? fmtDate(a.scheduled_start, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
-                      : <>Requested {fmtDate(a.requested_date)} <span className="text-stone-dark">({a.requested_window})</span></>}
+                      : <>Requested {fmtDate(a.requested_date)} <span className="text-muted">({a.requested_window})</span></>}
                   </td>
                   <td className="p-4 capitalize">{a.meeting_mode === "onsite" ? a.address || "On site" : a.meeting_mode}</td>
                   <td className="p-4"><StatusBadge status={a.status} /></td>

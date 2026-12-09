@@ -31,12 +31,12 @@ async function Profile() {
             <ul className="mb-6 divide-y divide-line border-y border-line">
               {addresses.map((a) => (
                 <li key={a.id} className="flex items-center justify-between gap-4 py-3">
-                  <span>{a.label && <b className="mr-2">{a.label}</b>}{a.street}, {a.city}, {a.state} {a.zip}{a.is_primary && <span className="ml-2 text-xs text-gold-deep">Primary</span>}</span>
+                  <span>{a.label && <b className="mr-2">{a.label}</b>}{a.street}, {a.city}, {a.state} {a.zip}{a.is_primary && <span className="ml-2 text-xs text-accent-fg">Primary</span>}</span>
                   <form action={deleteAddress}><input type="hidden" name="id" value={a.id} /><button className="text-sm text-danger underline">Remove<span className="sr-only"> {a.street}</span></button></form>
                 </li>
               ))}
             </ul>
-          ) : <p className="mb-6 text-stone-dark">No saved addresses yet.</p>}
+          ) : <p className="mb-6 text-muted">No saved addresses yet.</p>}
           <AddressForm />
         </Card>
         <Card>

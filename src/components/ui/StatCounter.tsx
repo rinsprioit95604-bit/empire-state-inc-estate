@@ -31,9 +31,9 @@ export function StatCounter({ value, label }: { value: number; label: string }) 
     <div ref={ref}>
       <dt className="sr-only">{label}</dt>
       <dd>
-        <span className="block font-display text-4xl text-charcoal" aria-hidden>{shown}</span>
+        <span className="block font-display text-4xl text-fg" aria-hidden>{shown}</span>
         <span className="sr-only">{value}</span>
-        <span className="mt-1 block text-sm text-stone-dark" aria-hidden>{label}</span>
+        <span className="mt-1 block text-sm text-muted" aria-hidden>{label}</span>
       </dd>
     </div>
   );

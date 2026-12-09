@@ -12,6 +12,8 @@ import * as THREE from "three";
  *   0.85–1.00  windows and landscape lights warm up
  */
 export type Progress = MutableRefObject<number>;
+/** 0 = daytime (light theme), 1 = dusk (dark theme); lerped by the scene. */
+export type Night = MutableRefObject<number>;
 
 const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -27,6 +29,7 @@ type PartProps = {
   rotation?: [number, number, number];
   order: number; // 0..1 sequence in which the part is drafted
   progressRef: Progress;
+  nightRef: Night;
   roughness?: number;
   metalness?: number;
   emissive?: string;
@@ -37,7 +40,7 @@ type PartProps = {
 };
 
 function Part({
-  geometry, color, position = [0, 0, 0], rotation = [0, 0, 0], order, progressRef,
+  geometry, color, position = [0, 0, 0], rotation = [0, 0, 0], order, progressRef, nightRef,
   roughness = 0.85, metalness = 0, emissive, emissiveIntensity = 0, castShadow = true, receiveShadow = true, edges = true,
 }: PartProps) {
   const group = useRef<THREE.Group>(null);
@@ -59,7 +62,7 @@ function Part({
       mat.current.opacity = solid;
       mat.current.transparent = solid < 0.999;
       mat.current.depthWrite = solid > 0.5;
-      if (emissive) mat.current.emissiveIntensity = emissiveIntensity * smooth(0.85, 1, p);
+      if (emissive) mat.current.emissiveIntensity = emissiveIntensity * smooth(0.85, 1, p) * (0.12 + 0.88 * nightRef.current);
     }
     if (mesh.current) mesh.current.castShadow = castShadow && solid > 0.6;
     if (lineMat.current) lineMat.current.opacity = (1 - smooth(0.6, 0.95, p)) * 0.95;
@@ -101,7 +104,7 @@ const box = (w: number, h: number, d: number) => {
   return g;
 };
 
-export function HouseModel({ progressRef }: { progressRef: Progress }) {
+export function HouseModel({ progressRef, nightRef }: { progressRef: Progress; nightRef: Night }) {
   const g = useMemo(() => {
     return {
       foundation: box(11.2, 0.5, 8.2),
@@ -131,7 +134,7 @@ export function HouseModel({ progressRef }: { progressRef: Progress }) {
     };
   }, []);
 
-  const P = { progressRef };
+  const P = { progressRef, nightRef };
   const siding = "#e9e5dc";
   const darkClad = "#2b2f36";
   const roof = "#24272d";
@@ -141,7 +144,7 @@ export function HouseModel({ progressRef }: { progressRef: Progress }) {
   return (
     <group position={[-2.6, 0, 0]}>
       {/* Ground */}
-      <Lawn geometry={g.lawn} progressRef={progressRef} />
+      <Lawn geometry={g.lawn} progressRef={progressRef} nightRef={nightRef} />
       <Part {...P} order={0.02} geometry={g.driveway} color="#8f8b84" rotation={[-Math.PI / 2, 0, 0]} position={[10.8, 0.01, 9]} castShadow={false} edges={false} />
       <Part {...P} order={0.04} geometry={g.walk} color="#a19c93" rotation={[-Math.PI / 2, 0, 0]} position={[1.2, 0.012, 7.6]} castShadow={false} edges={false} />
 
@@ -196,15 +199,18 @@ export function HouseModel({ progressRef }: { progressRef: Progress }) {
       {[[0.1, 6], [0.1, 8.6], [2.3, 6], [2.3, 8.6]].map(([x, z], i) => (
         <Part key={`l${i}`} {...P} order={0.95} geometry={g.lamp} color="#1d1d1d" emissive="#ffd9a0" emissiveIntensity={2.2} position={[x, 0, z]} edges={false} castShadow={false} />
       ))}
-      <DuskLights progressRef={progressRef} />
+      <DuskLights progressRef={progressRef} nightRef={nightRef} />
     </group>
   );
 }
 
 /** Ground fades in with the materials so the blueprint phase reads as linework on the drafting grid. */
-function Lawn({ geometry, progressRef }: { geometry: THREE.BufferGeometry; progressRef: Progress }) {
+const LAWN_DAY = new THREE.Color("#5f7f45");
+const LAWN_NIGHT = new THREE.Color("#25301f");
+function Lawn({ geometry, progressRef, nightRef }: { geometry: THREE.BufferGeometry; progressRef: Progress; nightRef: Night }) {
   const mat = useRef<THREE.MeshStandardMaterial>(null);
   useFrame(() => {
+    if (mat.current) mat.current.color.lerpColors(LAWN_DAY, LAWN_NIGHT, nightRef.current);
     const k = smooth(0.42, 0.8, progressRef.current);
     if (mat.current) {
       mat.current.opacity = k;
@@ -219,11 +225,11 @@ function Lawn({ geometry, progressRef }: { geometry: THREE.BufferGeometry; progr
 }
 
 /** Two warm point lights that switch on at the end of the build (porch + garage). */
-function DuskLights({ progressRef }: { progressRef: Progress }) {
+function DuskLights({ progressRef, nightRef }: { progressRef: Progress; nightRef: Night }) {
   const a = useRef<THREE.PointLight>(null);
   const b = useRef<THREE.PointLight>(null);
   useFrame(() => {
-    const k = smooth(0.85, 1, progressRef.current);
+    const k = smooth(0.85, 1, progressRef.current) * nightRef.current;
     if (a.current) a.current.intensity = 14 * k;
     if (b.current) b.current.intensity = 9 * k;
   });

@@ -1,7 +1,7 @@
 # Empire State Inc. — Construction Business Platform
 
 Website, customer portal and CRM foundation for **Empire State Inc.**, a full-service home construction and remodeling
-company serving Indianapolis, Carmel, Fishers and Noblesville, Indiana.
+company serving homeowners **throughout the state of Indiana** (Indiana only).
 
 > **Status:** Phases 1–3 complete (architecture, public site with 3D experience, database + RLS, auth, estimate system,
 > customer dashboard). Phase 4 (full admin CRM and staff portal) is next. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -10,7 +10,10 @@ company serving Indianapolis, Carmel, Fishers and Noblesville, Indiana.
 
 | Area | Highlights |
 |---|---|
-| Public site | 71 statically generated pages: homepage, 15 service pages, 4 city pages, 16 city × service landing pages, projects, gallery, before/after, process, FAQ, blog, legal pages |
+| Public site | 134 statically generated pages: homepage, 15 service pages, 12 Indiana city pages, 48 city × service landing pages (unique copy each), projects, gallery, before/after, process, FAQ, blog, legal pages |
+| Theme | Light by default with a dark/light toggle (remembered per browser, no flash on load). The 3D house switches between daytime and dusk lighting |
+| Gallery | 18 animated before/after transformations: blueprint-to-colour reveal on scroll, hover wipe with gold scan line, auto-sweeping comparison slider with sparks, filterable lightbox (illustrations, clearly labelled) |
+| WhatsApp alerts | Every estimate, consultation, contact and portal message is sent to the company WhatsApp via the Meta WhatsApp Cloud API — see [WHATSAPP_SETUP.md](WHATSAPP_SETUP.md) |
 | 3D & motion | Procedural Three.js house that drafts itself as a blueprint and then builds (hero), scroll-driven Blueprint → Construction → Completed sequence, Lenis smooth scroll, Framer Motion. Static SVG fallbacks for mobile, low-power devices, Save-Data and reduced motion |
 | Lead capture | 4-step estimate form (validation, file uploads with magic-byte checks, duplicate detection, honeypot + timing + optional Turnstile CAPTCHA, DB rate limiting), consultation booking, contact form |
 | Attribution | UTM / gclid / gbraid / wbraid / fbclid captured to first-party cookies by `src/proxy.ts`, stored with each lead (first + last touch) and with registrations |

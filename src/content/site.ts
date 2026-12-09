@@ -20,13 +20,13 @@ export const advantages = [
   { title: "Changes approved in writing", body: "No surprise invoices: any change in scope is priced and approved before work proceeds." },
   { title: "Respect for your home", body: "Floor protection, dust control and daily cleanup are standard on every job site." },
   { title: "Online project portal", body: "Track requests, appointments, project status and documents from your customer dashboard." },
-  { title: "Local to central Indiana", body: "We focus on Indianapolis, Carmel, Fishers and Noblesville — the homes, codes and weather we know." },
+  { title: "Indiana only", body: "We work exclusively in Indiana, so we know its homes, building codes and weather — from lake-effect snow to Ohio River humidity." },
 ];
 
 export const generalFaqs = [
   { q: "Is the estimate really free?", a: "Yes. Submitting a request and the initial consultation are free and carry no obligation." },
   { q: "Can you give me a price over the phone?", a: "We can discuss typical ranges, but an accurate estimate requires seeing the property and understanding your selections. We won't promise a fixed price before an assessment." },
-  { q: "Which areas do you serve?", a: "Indianapolis, Carmel, Fishers and Noblesville, Indiana. If you're nearby, ask — we'll tell you honestly whether we can help." },
+  { q: "Which areas do you serve?", a: "We serve homeowners throughout the state of Indiana, including Indianapolis, Carmel, Fishers, Noblesville, Fort Wayne, Evansville, South Bend, Hammond, Gary, Bloomington, Lafayette and Muncie. We do not take projects outside Indiana." },
   { q: "Do you pull permits?", a: "Yes. When a project requires permits, we prepare the applications and coordinate inspections with the local building department." },
   { q: "How do I track my project?", a: "Create a free customer account to see your requests, appointments, project status, documents and messages in one place." },
   { q: "What happens after I submit an estimate request?", a: "You receive a confirmation with your inquiry ID. Our team reviews the details and contacts you by your preferred method to schedule a consultation." },

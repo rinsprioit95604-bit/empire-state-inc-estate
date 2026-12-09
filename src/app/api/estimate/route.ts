@@ -8,6 +8,7 @@ import {
 } from "@/lib/server/security";
 import { adminLeadEmail, estimateConfirmationEmail, sendEmail } from "@/lib/server/email";
 import { sendMetaEvent } from "@/lib/server/meta-capi";
+import { sendWhatsAppAlert } from "@/lib/server/whatsapp";
 import { getService } from "@/content/services";
 
 export const maxDuration = 60;
@@ -168,9 +169,14 @@ export async function POST(req: NextRequest) {
   const confirmation = estimateConfirmationEmail(summary);
   const adminMsg = adminLeadEmail(summary);
   const adminTo = process.env.ADMIN_NOTIFY_EMAIL;
-  const [custRes, adminRes] = await Promise.all([
+  const [custRes, adminRes, waRes] = await Promise.all([
     sendEmail(d.email, confirmation.subject, confirmation.html),
     adminTo ? sendEmail(adminTo.split(",").map((s) => s.trim()), adminMsg.subject, adminMsg.html, d.email) : Promise.resolve({ status: "skipped" as const }),
+    sendWhatsAppAlert({
+      kind: "Estimate request", reference: lead.inquiry_code, name: `${d.firstName} ${d.lastName}`, phone: d.phone, email: d.email,
+      service: summary.service, city: `${d.city}, ${d.state} ${d.zip}`,
+      details: [`Address: ${d.propertyAddress}`, `Budget: ${d.budget}`, `Start: ${d.desiredStart}`, `Prefers: ${d.preferredContact}`, uploaded ? `Files: ${uploaded}` : "", d.description].filter(Boolean).join("\n"),
+    }),
   ]);
 
   // Server-side Meta Lead event (deduplicated with the browser Pixel via eventId) — only with ad consent.
@@ -184,7 +190,7 @@ export async function POST(req: NextRequest) {
 
   await admin.from("lead_activities").insert({
     lead_id: lead.id, type: "notifications_sent",
-    details: { customer_email: custRes.status, admin_email: adminRes.status, meta_capi: capi.status, files: uploaded },
+    details: { customer_email: custRes.status, admin_email: adminRes.status, meta_capi: capi.status, whatsapp: waRes.status, files: uploaded },
   });
 
   return json(201, { inquiryId: lead.inquiry_code, eventId });

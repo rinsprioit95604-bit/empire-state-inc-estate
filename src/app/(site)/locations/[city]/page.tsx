@@ -38,21 +38,21 @@ export default async function CityPage({ params }: PageProps<"/locations/[city]"
         </div>
       </PageHeader>
 
-      <section className="bg-warm py-20 md:py-28">
+      <section className="bg-canvas py-20 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="t-h3">Homes in {c.name}</h2>
-            <p className="mt-4 prose-measure text-stone-dark">{c.housing}</p>
+            <p className="mt-4 prose-measure text-muted">{c.housing}</p>
             <h2 className="t-h3 mt-14">Popular projects in {c.name}</h2>
             <ul className="mt-6 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2">
               {keys.map((k) => {
                 const svc = getService(localServices[k].serviceSlug)!;
                 return (
-                  <li key={k} className="bg-warm">
-                    <Link href={`/locations/${c.slug}/${k}`} className="group block p-6 hover:bg-white">
-                      <ServiceGlyph visual={svc.visual} className="h-10 w-16 text-gold-deep" />
-                      <span className="mt-3 block font-display text-xl group-hover:text-gold-deep">{localServices[k].label}</span>
-                      <span className="mt-1 block text-sm text-stone-dark">{c.pages[k].body[0].slice(0, 110)}…</span>
+                  <li key={k} className="bg-canvas">
+                    <Link href={`/locations/${c.slug}/${k}`} className="group block p-6 hover:bg-surface">
+                      <ServiceGlyph visual={svc.visual} className="h-10 w-16 text-accent-fg" />
+                      <span className="mt-3 block font-display text-xl group-hover:text-accent-fg">{localServices[k].label}</span>
+                      <span className="mt-1 block text-sm text-muted">{c.pages[k].body[0].slice(0, 110)}…</span>
                     </Link>
                   </li>
                 );
@@ -71,12 +71,12 @@ export default async function CityPage({ params }: PageProps<"/locations/[city]"
                 return <li key={n}><Link href={`/locations/${nc.slug}`} className="link-draft">{n}, IN</Link></li>;
               })}
             </ul>
-            {!c.hasOffice && <p className="mt-10 text-sm text-stone-dark">We serve {c.name} from our central Indiana team; we don&apos;t operate a storefront office in {c.name}.</p>}
+            <p className="mt-10 text-sm text-muted">Empire State Inc. serves homeowners throughout Indiana, including {c.name} and the rest of {c.county}.</p>
           </aside>
         </div>
       </section>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="bg-canvas-alt py-20 md:py-28">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <h2 className="t-h2 md:col-span-4">{c.name} homeowner questions</h2>
           <div className="md:col-span-8"><Faq items={localFaqs} /></div>

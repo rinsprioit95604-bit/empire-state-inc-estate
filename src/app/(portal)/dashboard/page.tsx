@@ -24,12 +24,12 @@ async function Overview() {
   return (
     <div>
       <h1 className="font-display text-3xl">Welcome, {name}.</h1>
-      <p className="mt-2 text-stone-dark">Here&apos;s where your requests and projects stand.</p>
+      <p className="mt-2 text-muted">Here&apos;s where your requests and projects stand.</p>
 
       <dl className="mt-8 grid gap-4 sm:grid-cols-3">
         {[["Estimate requests", leads.data?.length ?? 0, "/dashboard/requests"], ["Active projects", projects.data?.filter((p) => p.status !== "completed" && p.status !== "cancelled").length ?? 0, "/dashboard/projects"], ["Unread notifications", unread, "/dashboard/notifications"]].map(([k, v, h]) => (
-          <Link key={k as string} href={h as string} className="rounded-sm border border-line bg-white p-5 hover:border-gold-deep">
-            <dt className="text-sm text-stone-dark">{k}</dt>
+          <Link key={k as string} href={h as string} className="rounded-sm border border-line bg-surface p-5 hover:border-accent-fg">
+            <dt className="text-sm text-muted">{k}</dt>
             <dd className="mt-1 font-display text-3xl">{v}</dd>
           </Link>
         ))}
@@ -42,13 +42,13 @@ async function Overview() {
             <ul className="mt-4 divide-y divide-line">
               {leads.data.map((l) => (
                 <li key={l.id} className="flex items-center justify-between gap-4 py-3">
-                  <span><span className="block font-semibold">{getService(l.service_slug ?? "")?.name ?? "Project request"}</span><span className="text-sm text-stone-dark">{l.inquiry_code}, {fmtDate(l.created_at)}</span></span>
+                  <span><span className="block font-semibold">{getService(l.service_slug ?? "")?.name ?? "Project request"}</span><span className="text-sm text-muted">{l.inquiry_code}, {fmtDate(l.created_at)}</span></span>
                   <StatusBadge status={l.status} />
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-stone-dark">No requests yet. <Link href="/estimate" className="link-draft text-charcoal">Request a free estimate</Link>.</p>
+            <p className="mt-4 text-muted">No requests yet. <Link href="/estimate" className="link-draft text-fg">Request a free estimate</Link>.</p>
           )}
         </Card>
         <Card>
@@ -58,11 +58,11 @@ async function Overview() {
               {notes.data.map((n) => (
                 <li key={n.id} className="py-3">
                   <span className={`block ${n.read_at ? "" : "font-semibold"}`}>{n.title}</span>
-                  <span className="text-sm text-stone-dark">{n.body}, {fmtDate(n.created_at)}</span>
+                  <span className="text-sm text-muted">{n.body}, {fmtDate(n.created_at)}</span>
                 </li>
               ))}
             </ul>
-          ) : <p className="mt-4 text-stone-dark">You&apos;re all caught up.</p>}
+          ) : <p className="mt-4 text-muted">You&apos;re all caught up.</p>}
         </Card>
         <Card>
           <h2 className="font-semibold">Upcoming appointments</h2>
@@ -75,7 +75,7 @@ async function Overview() {
                 </li>
               ))}
             </ul>
-          ) : <p className="mt-4 text-stone-dark">None scheduled. <Link href="/consultation" className="link-draft text-charcoal">Request a consultation</Link>.</p>}
+          ) : <p className="mt-4 text-muted">None scheduled. <Link href="/consultation" className="link-draft text-fg">Request a consultation</Link>.</p>}
         </Card>
         <Card>
           <h2 className="font-semibold">Projects</h2>
@@ -90,7 +90,7 @@ async function Overview() {
                 </li>
               ))}
             </ul>
-          ) : <p className="mt-4 text-stone-dark">Once a project is approved and scheduled, you&apos;ll follow its progress here.</p>}
+          ) : <p className="mt-4 text-muted">Once a project is approved and scheduled, you&apos;ll follow its progress here.</p>}
         </Card>
       </div>
     </div>

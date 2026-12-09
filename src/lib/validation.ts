@@ -22,8 +22,10 @@ export const estimateStep1 = z.object({
 export const estimateStep2 = z.object({
   propertyAddress: z.string().trim().min(3, "Enter the property address").max(200),
   city: z.string().trim().min(2, "Enter the city").max(80),
-  state: z.string().trim().length(2, "Use the 2-letter state code").transform((s) => s.toUpperCase()),
-  zip: z.string().trim().regex(/^\d{5}(-\d{4})?$/, "Enter a 5-digit ZIP code"),
+  state: z.string().trim().length(2, "Use the 2-letter state code").transform((s) => s.toUpperCase())
+    .refine((s) => s === "IN", "We serve properties in Indiana only"),
+  zip: z.string().trim().regex(/^\d{5}(-\d{4})?$/, "Enter a 5-digit ZIP code")
+    .refine((z) => /^4[67]/.test(z), "Enter an Indiana ZIP code (46xxx or 47xxx)"),
   propertyType: z.enum(propertyTypes as [string, ...string[]], { message: "Choose a property type" }),
   propertyUse: z.enum(["residential", "commercial"]),
 });

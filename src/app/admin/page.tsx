@@ -16,8 +16,8 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false, foll
  */
 export default function AdminPage() {
   return (
-    <div className="min-h-screen bg-paper">
-      <header className="border-b border-line-dark bg-ink">
+    <div className="min-h-screen bg-canvas-alt">
+      <header className="band-dark border-b border-line bg-canvas">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
           <Link href="/" aria-label="Website"><Logo /></Link>
           <form action={signOutAction}><button className="btn btn-outline-light !min-h-10 !py-2 text-sm">Sign out</button></form>
@@ -60,18 +60,18 @@ async function Overview() {
   return (
     <>
       <h1 className="font-display text-3xl">{isAdmin ? "Admin dashboard" : "Staff dashboard"}</h1>
-      <p className="mt-2 text-stone-dark">{isAdmin ? "Company-wide figures." : "Figures for leads, appointments and projects assigned to you."}</p>
+      <p className="mt-2 text-muted">{isAdmin ? "Company-wide figures." : "Figures for leads, appointments and projects assigned to you."}</p>
       <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-5">
         {stats.map(([k, v]) => (
-          <div key={k} className="rounded-sm border border-line bg-white p-5"><dt className="text-sm text-stone-dark">{k}</dt><dd className="mt-1 font-display text-3xl">{v}</dd></div>
+          <div key={k} className="rounded-sm border border-line bg-surface p-5"><dt className="text-sm text-muted">{k}</dt><dd className="mt-1 font-display text-3xl">{v}</dd></div>
         ))}
       </dl>
-      <section className="mt-10 rounded-sm border border-line bg-white">
+      <section className="mt-10 rounded-sm border border-line bg-surface">
         <h2 className="border-b border-line p-5 font-semibold">Latest leads</h2>
         {recent?.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[48rem] text-left text-sm">
-              <thead className="bg-paper text-stone-dark"><tr>{["Inquiry", "Name", "City", "Service", "Source", "Received", "Status"].map((h) => <th key={h} scope="col" className="p-4 font-semibold">{h}</th>)}</tr></thead>
+              <thead className="bg-canvas-alt text-muted"><tr>{["Inquiry", "Name", "City", "Service", "Source", "Received", "Status"].map((h) => <th key={h} scope="col" className="p-4 font-semibold">{h}</th>)}</tr></thead>
               <tbody className="divide-y divide-line">
                 {recent.map((l) => (
                   <tr key={l.id}>
@@ -82,9 +82,9 @@ async function Overview() {
               </tbody>
             </table>
           </div>
-        ) : <p className="p-5 text-stone-dark">No leads yet.</p>}
+        ) : <p className="p-5 text-muted">No leads yet.</p>}
       </section>
-      <p className="mt-8 rounded-sm border border-dashed border-line p-5 text-sm text-stone-dark">
+      <p className="mt-8 rounded-sm border border-dashed border-line p-5 text-sm text-muted">
         Full CRM tools — lead assignment, notes and follow-ups, customer and project management, appointment approvals, content
         editing, staff management, CSV export and tracking settings — are scheduled for Phase 4.
       </p>

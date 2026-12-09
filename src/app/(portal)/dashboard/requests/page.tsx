@@ -28,11 +28,11 @@ async function Requests() {
             const idx = PIPELINE.indexOf(l.status as (typeof PIPELINE)[number]);
             const stages = PIPELINE.slice(0, 7);
             return (
-              <li key={l.id} className="rounded-sm border border-line bg-white p-6">
+              <li key={l.id} className="rounded-sm border border-line bg-surface p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <h2 className="font-display text-xl">{getService(l.service_slug ?? "")?.name ?? "Project request"}</h2>
-                    <p className="text-sm text-stone-dark">{l.inquiry_code}, submitted {fmtDate(l.created_at)}{l.city ? `, ${l.city}` : ""}</p>
+                    <p className="text-sm text-muted">{l.inquiry_code}, submitted {fmtDate(l.created_at)}{l.city ? `, ${l.city}` : ""}</p>
                   </div>
                   <StatusBadge status={l.status} />
                 </div>
@@ -41,17 +41,17 @@ async function Requests() {
                     {stages.map((s, i) => (
                       <li key={s} aria-current={i === idx ? "step" : undefined}>
                         <span className={`block h-1 ${i <= idx ? "bg-gold" : "bg-line"}`} />
-                        <span className={`mt-2 hidden text-[0.7rem] leading-tight md:block ${i === idx ? "font-semibold" : "text-stone-dark"}`}>{STATUS_LABEL[s]}</span>
+                        <span className={`mt-2 hidden text-[0.7rem] leading-tight md:block ${i === idx ? "font-semibold" : "text-muted"}`}>{STATUS_LABEL[s]}</span>
                       </li>
                     ))}
                   </ol>
                 )}
                 <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
-                  <div><dt className="text-stone-dark">Property</dt><dd>{l.property_address ?? "—"}</dd></div>
-                  <div><dt className="text-stone-dark">Budget range</dt><dd>{l.budget_range ?? "—"}</dd></div>
-                  <div><dt className="text-stone-dark">Desired start</dt><dd>{l.desired_start ?? "—"}</dd></div>
+                  <div><dt className="text-muted">Property</dt><dd>{l.property_address ?? "—"}</dd></div>
+                  <div><dt className="text-muted">Budget range</dt><dd>{l.budget_range ?? "—"}</dd></div>
+                  <div><dt className="text-muted">Desired start</dt><dd>{l.desired_start ?? "—"}</dd></div>
                 </dl>
-                {l.description && <p className="mt-4 line-clamp-3 text-sm text-stone-dark">{l.description}</p>}
+                {l.description && <p className="mt-4 line-clamp-3 text-sm text-muted">{l.description}</p>}
               </li>
             );
           })}
