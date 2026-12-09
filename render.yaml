@@ -1,0 +1,45 @@
+# Render Blueprint — Empire State Inc. website (Next.js, Node runtime)
+# Custom domain: empirestateinc.estate (+ www) — DNS at Namecheap, see DEPLOYMENT.md
+services:
+  - type: web
+    name: empire-state-inc
+    runtime: node
+    region: ohio            # closest Render region to Indiana
+    plan: starter           # always-on (free instances sleep and lose ad traffic)
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    domains:
+      - empirestateinc.estate
+      - www.empirestateinc.estate
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://empirestateinc.estate
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      # Secrets / per-environment values — set in the Render dashboard (never committed)
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: ADMIN_NOTIFY_EMAIL
+        value: admin@empirestateinc.com
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_NOTIFY_TO
+        value: "15594889180"
+      - key: WHATSAPP_TEMPLATE_NAME
+        value: new_lead_alert
