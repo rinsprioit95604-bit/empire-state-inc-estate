@@ -4,13 +4,12 @@ import { services } from "@/content/services";
 import { cities } from "@/content/locations";
 import { advantages, generalFaqs, processSteps } from "@/content/site";
 import { ServiceGlyph } from "@/components/ui/ServiceGlyph";
-import { DemoBadge } from "@/components/ui/DemoNotice";
 import { Faq } from "@/components/ui/Faq";
 import { StatCounter } from "@/components/ui/StatCounter";
-import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { getPublishedTestimonials } from "@/lib/public-data";
-import { sampleProjects } from "@/content/projects";
-import { ProjectIllustration } from "@/components/ui/ProjectIllustration";
+import { StockPhoto } from "@/components/gallery/StockPhoto";
+import { PhotoGallery } from "@/components/gallery/PhotoGallery";
+import { photoById } from "@/content/photos";
 
 export function TrustIntro() {
   const credentials = [
@@ -54,6 +53,12 @@ export function TrustIntro() {
 }
 
 const featured = ["new-home-construction", "kitchen-remodeling", "bathroom-remodeling", "whole-home-remodeling"];
+const featuredPhoto: Record<string, string> = {
+  "new-home-construction": "photo-1570129477492-45c003edd2be",
+  "kitchen-remodeling": "photo-1600684388091-627109f3cd60",
+  "bathroom-remodeling": "photo-1584622650111-993a426fbf0a",
+  "whole-home-remodeling": "photo-1583847268964-b28dc8f51f92",
+};
 
 export function ServicesSection() {
   const lead = services.filter((s) => featured.includes(s.slug));
@@ -71,13 +76,19 @@ export function ServicesSection() {
 
         <ul className="mt-14 grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2">
           {lead.map((s) => (
-            <li key={s.slug} className="group relative bg-canvas p-8 transition-colors hover:bg-surface md:p-10">
-              <ServiceGlyph visual={s.visual} className="h-20 w-32 text-accent-fg transition-transform duration-500 group-hover:-translate-y-1" />
-              <h3 className="t-h3 mt-6">{s.name}</h3>
+            <li key={s.slug} className="group relative bg-canvas transition-colors hover:bg-surface">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <StockPhoto photo={photoById(featuredPhoto[s.slug])!} aspect={[16, 9]} sizes="(min-width: 768px) 50vw, 100vw"
+                  className="h-full w-full transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.1,1)] group-hover:scale-[1.05]" />
+                <span className="absolute left-3 top-3 rounded-xs bg-night/70 px-2 py-0.5 text-[0.7rem] font-semibold text-snow">Inspiration photo</span>
+              </div>
+              <div className="p-8 md:p-10">
+              <h3 className="t-h3">{s.name}</h3>
               <p className="mt-3 max-w-md text-muted">{s.short}</p>
               <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold">
                 <Link href={`/services/${s.slug}`} className="link-draft">Learn more<span className="sr-only"> about {s.name}</span></Link>
                 <Link href={`/estimate?service=${s.slug}`} className="link-draft text-accent-fg">Get estimate<span className="sr-only"> for {s.name}</span></Link>
+              </div>
               </div>
             </li>
           ))}
@@ -105,39 +116,15 @@ export function FeaturedProjects() {
   return (
     <section className="bg-canvas py-24 md:py-32" aria-labelledby="projects-title">
       <div className="container-x">
-        <p className="dimension">Featured projects</p>
+        <p className="dimension">Gallery</p>
         <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 id="projects-title" className="t-h2 max-w-xl">Recent work across Indiana.</h2>
-          <DemoBadge className="text-accent-fg">Sample layouts — real projects coming soon</DemoBadge>
-        </div>
-        <ul className="mt-14 grid gap-8 md:grid-cols-3">
-          {sampleProjects.map((p, i) => (
-            <li key={p.slug} className={i === 0 ? "md:col-span-2 md:row-span-2" : ""}>
-              <Link href="/projects" className="group block">
-                <div className={`relative overflow-hidden rounded-sm bg-night ${i === 0 ? "aspect-[4/3] md:aspect-auto md:h-[34rem]" : "aspect-[4/3]"}`}>
-                  <ProjectIllustration kind={p.kind} className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />
-                  <DemoBadge className="absolute left-3 top-3 bg-night/70 text-snow" />
-                </div>
-                <div className="mt-4 flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-xl">{p.name}</h3>
-                  <span className="text-sm text-muted">{p.city}, IN</span>
-                </div>
-                <p className="mt-1 text-sm text-accent-fg">{p.category}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-24 grid items-center gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h3 className="t-h3">Before &amp; after</h3>
-            <p className="mt-4 text-muted">Drag the handle to compare. Real before-and-after photographs from completed projects will replace these drawings.</p>
-            <Link href="/before-after" className="link-draft mt-6 inline-block font-semibold">See the before &amp; after gallery</Link>
+          <div>
+            <h2 id="projects-title" className="t-h2 max-w-xl">Ideas for your next project.</h2>
+            <p className="mt-4 max-w-xl text-muted">Inspiration photos for kitchens, baths, exteriors and outdoor living. Photos of completed Empire State Inc. projects will be added here.</p>
           </div>
-          <div className="md:col-span-8">
-            <BeforeAfterSlider label="Kitchen remodel comparison (illustration)" />
-          </div>
+          <Link href="/gallery" className="btn btn-outline">Browse the full gallery</Link>
         </div>
+        <div className="mt-12"><PhotoGallery compact limit={6} /></div>
       </div>
     </section>
   );

@@ -323,6 +323,32 @@ export const services: Service[] = [
     seoDescription: "Custom decks, covered patios and outdoor living spaces across Indiana.",
   },
   {
+    slug: "outdoor-patio-heater-installation",
+    name: "Outdoor Patio Heater Installation",
+    short: "Gas and electric patio heaters installed safely so you can use your deck or patio from early spring into late fall.",
+    intro:
+      "Indiana evenings cool off fast, even in summer. A properly installed patio heater lets you keep using your deck, patio or covered porch in shoulder seasons. We help you choose the right heater for the space, run the gas line or electrical circuit, and mount it with safe clearances.",
+    includes: [
+      "Site visit to measure the space and check clearances",
+      "Wall-, ceiling- and post-mounted electric infrared heaters",
+      "Natural gas and propane heaters, including new gas line runs by licensed trades",
+      "Dedicated electrical circuits, weatherproof switches and smart controls",
+      "Installation under covered patios, pergolas and porch roofs",
+      "Coordination with deck, patio and pergola projects",
+    ],
+    planning: [
+      { title: "Clearances come first", body: "Every heater has minimum distances to ceilings, walls and furniture. We plan placement around the manufacturer's requirements and local code." },
+      { title: "Gas or electric?", body: "Electric infrared works well under covered spaces and is simple to control; gas puts out more heat for open patios. We compare running costs and installation with you." },
+    ],
+    faqs: [
+      { q: "Can a heater go under my covered patio?", a: "Usually, yes — electric infrared heaters are designed for this. We confirm ceiling height and clearances during the visit." },
+      { q: "Do you run the gas line or wiring?", a: "Yes. Gas lines and dedicated circuits are installed by licensed trades, with permits where required." },
+    ],
+    visual: "deck",
+    seoTitle: "Outdoor Patio Heater Installation in Indiana",
+    seoDescription: "Gas and electric patio heater installation for decks, patios and covered porches across Indiana. Safe clearances, licensed gas and electrical work.",
+  },
+  {
     slug: "painting-services",
     name: "Painting Services",
     short: "Interior and exterior painting with careful prep, clean lines and durable finishes.",

@@ -56,7 +56,7 @@ export const company = {
 
 /**
  * True while the site still shows sample project illustrations or lacks verified credentials.
- * Set USES_SAMPLE_PROJECTS to false once real, photographed projects replace src/content/projects.ts.
+ * Set USES_SAMPLE_PROJECTS to false once real project photos replace the Unsplash inspiration photos (src/content/photos.ts).
  */
 export const USES_SAMPLE_PROJECTS = true;
 export const isDemoMode = USES_SAMPLE_PROJECTS || company.phone === null || company.email === null;

@@ -10,6 +10,9 @@ import { getService, services } from "@/content/services";
 import { cities, localServices } from "@/content/locations";
 import { JsonLd, pageMetadata, serviceSchema } from "@/lib/seo";
 import { company } from "@/content/company";
+import { PhotoGallery } from "@/components/gallery/PhotoGallery";
+import { StockPhoto, PhotoCredit } from "@/components/gallery/StockPhoto";
+import { photosFor, servicePhotoCategories } from "@/content/photos";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -28,6 +31,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!s) notFound();
   const localKey = (Object.keys(localServices) as (keyof typeof localServices)[]).find((k) => localServices[k].serviceSlug === s.slug);
   const related = services.filter((x) => x.slug !== s.slug && x.visual !== "tools").slice(0, 3);
+  const cats = servicePhotoCategories[s.slug] ?? ["Living spaces"];
+  const hero = photosFor(cats, 1)[0];
 
   return (
     <>
@@ -64,11 +69,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             </div>
           </div>
           <aside className="lg:col-span-4 lg:col-start-9">
-            <div className="rounded-sm border border-line bg-canvas-alt p-8">
-              <ServiceGlyph visual={s.visual} className="h-24 w-36 text-accent-fg" />
-              <h2 className="mt-6 font-display text-2xl">Start with a free estimate</h2>
+            <div className="overflow-hidden rounded-sm border border-line bg-canvas-alt">
+              {hero && (
+                <figure>
+                  <StockPhoto photo={hero} aspect={[4, 3]} sizes="(min-width: 1024px) 30vw, 100vw" priority className="aspect-[4/3] w-full" />
+                  <figcaption className="px-4 pt-2 text-xs text-muted"><PhotoCredit photo={hero} /></figcaption>
+                </figure>
+              )}
+              <div className="p-8 pt-6">
+              <h2 className="font-display text-2xl">Start with a free estimate</h2>
               <p className="mt-3 text-muted">Share a few details and photos. We&apos;ll follow up to schedule a consultation — no obligation.</p>
               <Link href={`/estimate?service=${s.slug}`} className="btn btn-dark mt-6 w-full">Request estimate</Link>
+              </div>
             </div>
             <div className="mt-10">
               <h2 className="font-sans text-sm font-semibold">Available in</h2>
@@ -83,6 +95,19 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </ul>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="bg-canvas py-20 md:py-24" aria-labelledby="install-gallery">
+        <div className="container-x">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <h2 id="install-gallery" className="t-h2">{s.name} ideas</h2>
+              <p className="mt-3 max-w-2xl text-muted">Inspiration photos (not Empire State Inc. projects). Our own {s.name.toLowerCase()} photos will be added as projects are completed.</p>
+            </div>
+            <Link href={`/estimate?service=${s.slug}`} className="btn btn-gold">Get a free consultation</Link>
+          </div>
+          <div className="mt-10"><PhotoGallery compact initial={cats} limit={6} /></div>
         </div>
       </section>
 

@@ -7,7 +7,7 @@ export function DemoNotice() {
     <aside aria-label="Demonstration notice" className="bg-canvas-alt border-t border-line">
       <div className="container-x py-4 text-sm text-muted">
         <span className="demo-badge text-accent-fg mr-2">Demonstration content</span>
-        Project illustrations on this site are renderings, not photos of completed projects. Project photographs, reviews
+        Gallery images are labelled inspiration photos from Unsplash, not completed Empire State Inc. projects. Project photographs, reviews
         and credentials will be added as Empire State Inc. provides verified information.
       </div>
     </aside>
