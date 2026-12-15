@@ -14,8 +14,8 @@ export const company = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   // Contact — provided by Empire State Inc. on 2026-12-09
-  phone: "(559) 488-9180" as string | null,
-  phoneE164: "+15594889180" as string | null,
+  phone: "(440) 316-4825" as string | null,
+  phoneE164: "+14403164825" as string | null,
   email: "Admin@Empirestateinc.com" as string | null,
 
   // Business address — provided by Empire State Inc. on 2026-12-09.
