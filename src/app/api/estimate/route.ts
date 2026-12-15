@@ -10,6 +10,7 @@ import { adminLeadEmail, estimateConfirmationEmail, sendEmail } from "@/lib/serv
 import { sendMetaEvent } from "@/lib/server/meta-capi";
 import { sendWhatsAppAlert } from "@/lib/server/whatsapp";
 import { getService } from "@/content/services";
+import { deliverLead, memRateLimit, referenceCode, UNDELIVERED_MESSAGE } from "@/lib/server/lead-fallback";
 
 export const maxDuration = 60;
 
@@ -17,9 +18,7 @@ const json = (status: number, body: Record<string, unknown>) => NextResponse.jso
 
 export async function POST(req: NextRequest) {
   const admin = createAdminClient();
-  if (!admin) {
-    return json(503, { error: "Online requests are temporarily unavailable. Please use the contact page or try again later." });
-  }
+  if (!admin) return estimateWithoutDb(req);
 
   // Same-origin check (CSRF defence for a cookie-bearing POST).
   const origin = req.headers.get("origin");
@@ -194,4 +193,52 @@ export async function POST(req: NextRequest) {
   });
 
   return json(201, { inquiryId: lead.inquiry_code, eventId });
+}
+
+/** No database configured: validate, then deliver the full request to the team by WhatsApp/email. */
+async function estimateWithoutDb(req: NextRequest) {
+  const origin = req.headers.get("origin");
+  if (origin && new URL(origin).host !== req.headers.get("host")) return json(403, { error: "Invalid request origin." });
+  let form: FormData;
+  let raw: Record<string, unknown>;
+  try {
+    form = await req.formData();
+    raw = JSON.parse(String(form.get("payload") ?? "{}"));
+  } catch {
+    return json(400, { error: "We couldn't read your request. Please try again." });
+  }
+  if (String(form.get("company_website") ?? "") || Number(raw.elapsedMs ?? 0) < MIN_FILL_MS) {
+    return json(200, { inquiryId: "ESI-RECEIVED", eventId: null });
+  }
+  const ip = clientIp(req.headers);
+  if (!memRateLimit(`estimate:${hashIp(ip)}`, 5, 3600)) {
+    return json(429, { error: "Too many requests from your network. Please wait a while or contact us directly." });
+  }
+  if (!(await verifyCaptcha(String(raw.captchaToken ?? ""), ip))) return json(400, { error: "Please complete the security check and try again." });
+  const parsed = estimateSchema.safeParse(raw);
+  if (!parsed.success) return json(422, { error: "Please correct the highlighted fields.", fieldErrors: fieldErrors(parsed.error) });
+  const d = parsed.data;
+
+  const files = form.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
+  const ref = referenceCode();
+  const service = getService(d.service);
+  const details = [
+    `Address: ${clean(d.propertyAddress)}, ${clean(d.city)}, ${d.state} ${d.zip}`,
+    `Property: ${d.propertyType} (${d.propertyUse})`,
+    `Budget: ${d.budget}`,
+    `Start: ${d.desiredStart}`,
+    `Timeline: ${d.timeline}`,
+    `Preferred contact: ${d.preferredContact}`,
+    files.length ? `Photos/files attached: ${files.length} (ask the customer to WhatsApp or email them)` : "",
+    "",
+    `Project: ${clean(d.description)}`,
+    d.notes ? `Notes: ${clean(d.notes)}` : "",
+  ].filter((l) => l !== "").join("\n");
+
+  const delivered = await deliverLead({
+    kind: "Estimate request", reference: ref, name: `${clean(d.firstName)} ${clean(d.lastName)}`, phone: d.phone, email: d.email,
+    service: service?.name ?? d.service, city: `${clean(d.city)}, ${d.state}`, details,
+  }, d.email);
+  if (!delivered) return json(503, { error: UNDELIVERED_MESSAGE });
+  return json(201, { inquiryId: ref, eventId: typeof raw.eventId === "string" ? raw.eventId : null });
 }
