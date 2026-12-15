@@ -26,7 +26,7 @@ export default function EstimatePage() {
             <h2 className="t-h3">What happens next</h2>
             <ol className="mt-6 space-y-5">
               {[
-                ["Instant confirmation", "You'll see your inquiry ID and receive a confirmation email."],
+                ["Instant confirmation", "You'll see your inquiry ID right away, and our team gets your request instantly."],
                 ["Review", "Our team reviews your details and any photos you've shared."],
                 ["Consultation", "We contact you by your preferred method to schedule a call or site visit."],
                 ["Written estimate", "After assessing the project, we prepare a detailed written estimate."],
