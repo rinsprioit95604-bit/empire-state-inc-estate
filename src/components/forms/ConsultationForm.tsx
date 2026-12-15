@@ -62,7 +62,7 @@ export function ConsultationForm() {
         <h2 className="font-display text-2xl">Consultation requested.</h2>
         {ref && ref !== "ESI-RECEIVED" && <p className="mt-3">Reference: <b className="text-accent-fg">{ref}</b></p>}
         <p className="mt-3 text-muted">This is a request, not a confirmed booking. We&apos;ll contact you to confirm a time that works.</p>
-        <Link href="/register" className="btn btn-gold mt-6">Create an account to track it</Link>
+        <Link href="/services" className="btn btn-gold mt-6">Explore our services</Link>
       </div>
     );
   }
