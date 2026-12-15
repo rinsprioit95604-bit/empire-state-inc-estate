@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Request a Free Estimate",
-  description: "Request a free, no-obligation estimate for home construction or remodeling anywhere in Indiana.",
+  description: "Request a free, no-obligation estimate for home construction or remodeling anywhere in the United States.",
   path: "/estimate",
 });
 
