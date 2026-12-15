@@ -1,8 +1,13 @@
 import "server-only";
 
 /**
- * WhatsApp lead alerts via the official Meta WhatsApp Cloud API.
+ * WhatsApp lead alerts. Two providers, tried in this order:
+ *  1. CallMeBot (WHATSAPP_CALLMEBOT_APIKEY): free, sends the FULL lead text to the owner's own WhatsApp
+ *     number(s) in WHATSAPP_NOTIFY_TO. Setup: see WHATSAPP_SETUP.md. Use "number:apikey" pairs in
+ *     WHATSAPP_NOTIFY_TO when several numbers each have their own key.
+ *  2. The official Meta WhatsApp Cloud API (WHATSAPP_ACCESS_TOKEN + WHATSAPP_PHONE_NUMBER_ID).
  *
+ * Meta notes:
  * WhatsApp only lets a business start a conversation with an APPROVED TEMPLATE. So:
  *  - If WHATSAPP_TEMPLATE_NAME is set, we send that template with 6 body variables (see WHATSAPP_SETUP.md).
  *  - Otherwise we send a plain text message, which WhatsApp delivers only if the recipient messaged the
@@ -25,27 +30,61 @@ export type LeadAlert = {
 const API_VERSION = process.env.WHATSAPP_API_VERSION ?? "v21.0";
 const clip = (s: string | undefined, n: number) => (s ?? "").replace(/\s+/g, " ").trim().slice(0, n) || "-";
 
-function recipients() {
+function recipientEntries() {
   return (process.env.WHATSAPP_NOTIFY_TO ?? "")
     .split(",")
-    .map((n) => n.replace(/[^\d]/g, ""))
-    .filter((n) => n.length >= 10);
+    .map((entry) => {
+      const [num, key] = entry.split(":");
+      return { number: (num ?? "").replace(/[^\d]/g, ""), key: key?.trim() || undefined };
+    })
+    .filter((r) => r.number.length >= 10);
 }
+const recipients = () => recipientEntries().map((r) => r.number);
+
+async function sendViaCallMeBot(text: string): Promise<WhatsAppResult | null> {
+  const defaultKey = process.env.WHATSAPP_CALLMEBOT_APIKEY?.trim();
+  const targets = recipientEntries().map((r) => ({ number: r.number, key: r.key ?? defaultKey })).filter((r) => r.key);
+  if (targets.length === 0) return null;
+  const results: WhatsAppResult[] = [];
+  for (const t of targets) {
+    try {
+      const base = process.env.WHATSAPP_CALLMEBOT_ENDPOINT ?? "https://api.callmebot.com/whatsapp.php";
+      const url = `${base}?phone=%2B${t.number}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(t.key!)}`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+      const body = (await res.text()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const ok = res.ok && !/error|invalid|not\s+(?:active|valid)|wrong/i.test(body);
+      if (!ok) console.error("[whatsapp:callmebot] send failed", res.status, body.slice(0, 200));
+      results.push(ok ? { status: "sent" } : { status: "failed", error: body.slice(0, 200) || `HTTP ${res.status}` });
+    } catch (e) {
+      results.push({ status: "failed", error: (e as Error).message });
+    }
+  }
+  return results.find((r) => r.status === "sent") ?? results[0];
+}
+
+const prettyPhone = (p: string) => {
+  const d = p.replace(/\D/g, "");
+  const n = d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
+  return n.length === 10 ? `+1 (${n.slice(0, 3)}) ${n.slice(3, 6)}-${n.slice(6)}` : p;
+};
 
 export function formatAlertText(a: LeadAlert) {
   return [
     `🏠 *New ${a.kind}* — Empire State Inc.`,
     a.reference ? `Ref: ${a.reference}` : null,
     `Name: ${a.name}`,
-    a.phone ? `Phone: ${a.phone}` : null,
+    a.phone ? `Phone: ${prettyPhone(a.phone)}` : null,
     `Email: ${a.email}`,
     a.service ? `Service: ${a.service}` : null,
     a.city ? `City: ${a.city}` : null,
-    a.details ? `\n${clip(a.details, 700)}` : null,
+    a.details ? `\n${a.details.trim().slice(0, 2500)}` : null,
   ].filter(Boolean).join("\n");
 }
 
 export async function sendWhatsAppAlert(a: LeadAlert): Promise<WhatsAppResult> {
+  const viaBot = await sendViaCallMeBot(formatAlertText(a));
+  if (viaBot) return viaBot;
+
   const token = process.env.WHATSAPP_ACCESS_TOKEN;
   const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
   const to = recipients();
