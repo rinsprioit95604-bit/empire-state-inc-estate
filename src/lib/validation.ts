@@ -19,13 +19,14 @@ export const estimateStep1 = z.object({
   phone,
 });
 
+const US_STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+
 export const estimateStep2 = z.object({
   propertyAddress: z.string().trim().min(3, "Enter the property address").max(200),
   city: z.string().trim().min(2, "Enter the city").max(80),
   state: z.string().trim().length(2, "Use the 2-letter state code").transform((s) => s.toUpperCase())
-    .refine((s) => s === "IN", "We serve properties in Indiana only"),
-  zip: z.string().trim().regex(/^\d{5}(-\d{4})?$/, "Enter a 5-digit ZIP code")
-    .refine((z) => /^4[67]/.test(z), "Enter an Indiana ZIP code (46xxx or 47xxx)"),
+    .refine((s) => US_STATES.has(s), "Enter a valid US state code (e.g. IN, TX, NY)"),
+  zip: z.string().trim().regex(/^\d{5}(-\d{4})?$/, "Enter a 5-digit ZIP code"),
   propertyType: z.enum(propertyTypes as [string, ...string[]], { message: "Choose a property type" }),
   propertyUse: z.enum(["residential", "commercial"]),
 });
