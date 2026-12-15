@@ -27,7 +27,7 @@ type State = {
 
 const initial: State = {
   firstName: "", lastName: "", email: "", phone: "",
-  propertyAddress: "", city: "", state: "IN", zip: "", propertyType: "", propertyUse: "residential",
+  propertyAddress: "", city: "", state: "", zip: "", propertyType: "", propertyUse: "residential",
   service: "", description: "", budget: "", desiredStart: "", timeline: "",
   notes: "", preferredContact: "any", acceptTerms: false, marketingOptIn: false,
 };
