@@ -200,3 +200,6 @@
   filter: drop-shadow(0 0 4px rgba(184,137,59,.8));
 }
 @keyframes esi-sparks { to { background-position: 0 -38px, 6px -42px, 3px -10px; } }
+
+/* Phones: keep focused fields and scrolled-to anchors clear of the fixed bottom action bar. */
+@media (max-width: 767px) { html { scroll-padding-bottom: 5.5rem; } }
