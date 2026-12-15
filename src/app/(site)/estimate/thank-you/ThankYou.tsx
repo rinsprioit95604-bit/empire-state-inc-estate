@@ -25,7 +25,7 @@ export function ThankYou() {
         <div className="mt-10 border-l-2 border-gold pl-6">
           <p className="text-fg/70">Your inquiry ID</p>
           <p className="mt-1 font-display text-4xl tracking-wide text-accent-fg">{inquiry}</p>
-          <p className="mt-2 text-sm text-fg/60">Keep this for your records. It&apos;s also in your confirmation email.</p>
+          <p className="mt-2 text-sm text-fg/60">Keep this for your records and mention it when we contact you.</p>
         </div>
       )}
       <p className="t-lead mt-10 text-fg/80">
@@ -33,7 +33,7 @@ export function ThankYou() {
         prepared after we assess the project — we don&apos;t quote fixed prices before then.
       </p>
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/register" className="btn btn-gold">Create an account to track it</Link>
+        <Link href="/services" className="btn btn-gold">Explore our services</Link>
         <Link href="/projects" className="btn btn-outline-light">Browse our projects</Link>
       </div>
     </>
