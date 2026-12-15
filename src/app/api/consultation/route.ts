@@ -8,13 +8,14 @@ import { adminLeadEmail, appointmentRequestEmail, sendEmail } from "@/lib/server
 import { sendMetaEvent } from "@/lib/server/meta-capi";
 import { sendWhatsAppAlert } from "@/lib/server/whatsapp";
 import { getService } from "@/content/services";
+import { deliverLead, memRateLimit, referenceCode, UNDELIVERED_MESSAGE } from "@/lib/server/lead-fallback";
 
 const WINDOW_LABEL: Record<string, string> = { morning: "morning", midday: "midday", afternoon: "afternoon", evening: "early evening", flexible: "flexible time" };
 
 /** Consultation request → lead (source consultation_form) + appointment (status requested). */
 export async function POST(req: NextRequest) {
   const admin = createAdminClient();
-  if (!admin) return NextResponse.json({ error: "Online booking is temporarily unavailable. Please contact us." }, { status: 503 });
+  if (!admin) return consultationWithoutDb(req);
   const origin = req.headers.get("origin");
   if (origin && new URL(origin).host !== req.headers.get("host")) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
 
@@ -94,4 +95,37 @@ export async function POST(req: NextRequest) {
   ]);
 
   return NextResponse.json({ inquiryId: lead.inquiry_code, eventId }, { status: 201 });
+}
+
+const MODE_LABEL: Record<string, string> = { onsite: "On-site visit", phone: "Phone call", video: "Video call" };
+
+/** No database configured: validate, then deliver the booking request to the team by WhatsApp/email. */
+async function consultationWithoutDb(req: NextRequest) {
+  const origin = req.headers.get("origin");
+  if (origin && new URL(origin).host !== req.headers.get("host")) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  const body = await req.json().catch(() => null);
+  if (!body) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  if (body.company_website || Number(body.elapsedMs ?? 0) < MIN_FILL_MS) return NextResponse.json({ inquiryId: "ESI-RECEIVED" });
+  const ip = clientIp(req.headers);
+  if (!memRateLimit(`consult:${hashIp(ip)}`, 5, 3600)) return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+  if (!(await verifyCaptcha(body.captchaToken, ip))) return NextResponse.json({ error: "Please complete the security check." }, { status: 400 });
+  const parsed = consultationSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Please correct the highlighted fields.", fieldErrors: fieldErrors(parsed.error) }, { status: 422 });
+  const d = parsed.data;
+  const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  if (d.requestedDate < tomorrow) return NextResponse.json({ error: "Choose a date from tomorrow onward.", fieldErrors: { requestedDate: "Choose a later date" } }, { status: 422 });
+  const ref = referenceCode();
+  const svc = getService(d.service);
+  const delivered = await deliverLead({
+    kind: "Consultation request", reference: ref, name: `${clean(d.firstName)} ${clean(d.lastName)}`, phone: d.phone, email: d.email,
+    service: svc?.name ?? d.service, city: clean(d.city),
+    details: [
+      `Requested date: ${d.requestedDate} (${WINDOW_LABEL[d.requestedWindow]})`,
+      `Meeting: ${MODE_LABEL[d.meetingMode] ?? d.meetingMode}`,
+      d.address ? `Address: ${clean(d.address)}` : "",
+      d.notes ? `Notes: ${clean(d.notes)}` : "",
+    ].filter(Boolean).join("\n"),
+  }, d.email);
+  if (!delivered) return NextResponse.json({ error: UNDELIVERED_MESSAGE }, { status: 503 });
+  return NextResponse.json({ inquiryId: ref, eventId: typeof body.eventId === "string" ? body.eventId : null }, { status: 201 });
 }
